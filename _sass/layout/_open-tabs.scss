@@ -12,8 +12,9 @@
 
     position: fixed;
     top: 0;
-    left: v.$sidebar-width;
-    right: v.$panel-width;
+    left: var(--left-w);
+    right: var(--right-w);
+    padding-inline: 42px; /* room for the sidebar buttons at both ends */
     z-index: 3;
     height: v.$tabs-height;
     background: var(--indigo-soft);

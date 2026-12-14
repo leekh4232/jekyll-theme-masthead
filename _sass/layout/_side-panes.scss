@@ -1,0 +1,191 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/breakpoints' as bp;
+
+/* Width and open state of the side columns.
+   --left-w and --right-w hold the width in use, 0 when a column is closed or the screen hides it.
+   The width chosen by the reader (--left-user, --right-user) is reduced on small windows, but stays stored as is.
+   The default, minimum and maximum widths and the room for the content are also in side-panes.js, so change them together */
+$both: calc(100vw - #{v.$doc-min-width} - 5.5rem); /* width both side columns can share */
+
+:root {
+  --left-w: 0px;
+  --right-w: 0px;
+
+  @include bp.lg {
+    --left-w: clamp(
+      #{v.$pane-min-width},
+      var(--left-user, #{v.$sidebar-width}),
+      max(#{v.$sidebar-width}, min(#{v.$pane-max-width}, #{$both}))
+    );
+
+    &[data-left='closed'] {
+      --left-w: 0px;
+    }
+  }
+
+  @include bp.xl {
+    --right-min: #{v.$pane-min-width};
+    --left-w: clamp(
+      #{v.$pane-min-width},
+      var(--left-user, #{v.$sidebar-width}),
+      min(#{v.$pane-max-width}, #{$both} - var(--right-min))
+    );
+    --right-w: clamp(
+      #{v.$pane-min-width},
+      var(--right-user, #{v.$panel-width}),
+      min(#{v.$pane-max-width}, #{$both} - var(--left-w))
+    );
+
+    &[data-right='closed'] {
+      --right-min: 0px;
+      --right-w: 0px;
+    }
+  }
+}
+
+/* display: none would switch the table of contents to its mobile form and lose the scroll positions */
+@include bp.lg {
+  [data-left='closed'] #sidebar {
+    visibility: hidden;
+  }
+}
+
+@include bp.xl {
+  [data-right='closed'] #panel-wrapper {
+    visibility: hidden;
+  }
+}
+
+.pane-toggle,
+.pane-edge {
+  position: fixed;
+  z-index: 4;
+  display: none;
+
+  /* !important: stronger than the [hidden] rule of Bootstrap */
+  html.js &[data-pane='left'] {
+    @include bp.lg {
+      display: grid !important;
+    }
+  }
+
+  html.js &[data-pane='right'] {
+    @include bp.xl {
+      display: grid !important;
+    }
+  }
+}
+
+/* The right column is not shown next to search results */
+#main-wrapper:has(#search-result-wrapper:not(.d-none)) {
+  .pane-toggle,
+  .pane-edge {
+    &[data-pane='right'] {
+      display: none !important;
+    }
+  }
+}
+
+/* Floats in the gutter, so it stays visible while scrolling and when the column is closed */
+.pane-toggle {
+  top: calc((#{v.$topbar-height} - 30px) / 2);
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted-color);
+
+  .has-tabs & {
+    @include bp.xl {
+      top: calc((#{v.$tabs-height} - 30px) / 2);
+    }
+  }
+
+  &[data-pane='left'] {
+    left: calc(var(--left-w) + 6px);
+  }
+
+  &[data-pane='right'] {
+    right: calc(var(--right-w) + 6px);
+
+    svg {
+      transform: scaleX(-1);
+    }
+  }
+
+  &:hover {
+    background: var(--indigo-soft);
+    color: var(--text-color);
+
+    .has-tabs & {
+      background: var(--main-bg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo-accent);
+    outline-offset: -2px;
+  }
+
+  /* closed: only the divider line is left */
+  &[aria-expanded='false'] path:first-of-type {
+    opacity: 0;
+  }
+}
+
+.pane-edge {
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+
+  &[data-pane='left'] {
+    left: calc(var(--left-w) - 2px);
+  }
+
+  &[data-pane='right'] {
+    right: calc(var(--right-w) - 2px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 1px;
+    width: 3px;
+    background: var(--indigo-accent);
+    opacity: 0;
+  }
+
+  &[data-pane='right']::after {
+    inset: 0 1px 0 auto;
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.dragging::after {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  [data-left='closed'] &[data-pane='left'],
+  [data-right='closed'] &[data-pane='right'] {
+    visibility: hidden;
+  }
+}
+
+/* While dragging, do not select text or let links and iframes react */
+.pane-resizing {
+  cursor: col-resize;
+  user-select: none;
+
+  body {
+    pointer-events: none;
+  }
+}

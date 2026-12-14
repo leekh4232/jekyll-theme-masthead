@@ -8,9 +8,9 @@ const swconf = {
   {% if site.pwa.cache.enabled %}
     cacheName: 'masthead-{{ "now" | date: "%s" }}',
 
-    {%- comment -%} Resources added to the cache during PWA installation. {%- endcomment -%}
+    {%- comment -%} Resources added to the cache during PWA installation. The CSS address must match the one in head.html. {%- endcomment -%}
     resources: [
-      '{{ "/assets/css/:THEME.css" | replace: ':THEME', site.theme | relative_url }}',
+      '{{ "/assets/css/:THEME.css" | replace: ':THEME', site.theme | relative_url }}?v={{ site.time | date: "%s" }}',
       '{{ "/" | relative_url }}',
       {% for tab in site.tabs %}
         '{{- tab.url | relative_url -}}',

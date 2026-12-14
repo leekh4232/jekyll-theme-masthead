@@ -31,12 +31,26 @@ open_tabs:
 reading:
   label: 읽기 조절
   width: 본문 넓이
-  widths: 좁게,기본,넓게,가득
+  widths: 기본,가득
   smaller: 글자 작게
   reset: 원본
   original: 글자 원래 크기
   larger: 글자 크게
   mode: 라이트/다크 전환
+
+# the edges and buttons of the side columns (desktop)
+side_panes:
+  resize: 끌어서 넓이 조절, 두 번 누르면 원래 넓이
+  left:
+    name: 왼쪽 사이드바
+    open: 왼쪽 사이드바 열기
+    close: 왼쪽 사이드바 닫기
+    width: 왼쪽 사이드바 넓이
+  right:
+    name: 오른쪽 사이드바
+    open: 오른쪽 사이드바 열기
+    close: 오른쪽 사이드바 닫기
+    width: 오른쪽 사이드바 넓이
 
 panel:
   lastmod: 최근 업데이트

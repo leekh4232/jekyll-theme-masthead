@@ -1,7 +1,6 @@
 /* sidebar */
 
 $sidebar-width: 248px !default; /* the basic width */
-$sidebar-width-large: 248px !default; /* screen width: >= 1650px */
 
 /* other framework sizes */
 
@@ -9,10 +8,13 @@ $topbar-height: 3rem !default;
 $search-max-width: 200px !default;
 $footer-height: 5rem !default;
 $footer-height-large: 6rem !default; /* screen width: < 850px */
-$doc-width: 860px !default; /* maximum line length of the text */
+$doc-width: 1280px !default; /* default maximum width of posts and lists */
 $panel-width: 264px !default; /* right column */
+$pane-min-width: 200px !default; /* narrowest a side column can be dragged */
+$pane-max-width: 480px !default; /* widest a side column can be dragged */
+$doc-min-width: 520px !default; /* room always left for the content */
 $tabs-height: 42px !default; /* open-post tabs */
-$main-content-max-width: 1188px !default; /* text 916px + TOC 240px + gutters 32px */
+$main-content-max-width: 1360px !default; /* content 1280px + gutters 80px */
 $radius-sm: 6px !default;
 $radius-lg: 10px !default;
 $back2top-size: 2.75rem !default;

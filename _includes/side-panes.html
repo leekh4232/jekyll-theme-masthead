@@ -1,0 +1,51 @@
+{%- comment -%}
+  Edges to resize the side columns and buttons to open or close them.
+  head.html applies the stored state before the first paint; side-panes.js does the rest.
+  Without the CSS, `hidden` keeps the buttons from stretching next to the content. _side-panes.scss overrides it
+{%- endcomment -%}
+{% assign text = site.data.locales[include.lang].side_panes %}
+{% assign sides = 'left,right' | split: ',' %}
+{% for side in sides %}
+  {% if side == 'left' %}
+    {% assign target = 'sidebar' %}
+    {% assign name = text.left.name | default: 'Left sidebar' %}
+    {% assign open = text.left.open | default: 'Open left sidebar' %}
+    {% assign close = text.left.close | default: 'Close left sidebar' %}
+    {% assign width = text.left.width | default: 'Left sidebar width' %}
+  {% else %}
+    {% assign target = 'panel-wrapper' %}
+    {% assign name = text.right.name | default: 'Right sidebar' %}
+    {% assign open = text.right.open | default: 'Open right sidebar' %}
+    {% assign close = text.right.close | default: 'Close right sidebar' %}
+    {% assign width = text.right.width | default: 'Right sidebar width' %}
+  {% endif %}
+  <button
+    type="button"
+    class="pane-toggle"
+    data-pane="{{ side }}"
+    data-open="{{ open }}"
+    data-close="{{ close }}"
+    aria-controls="{{ target }}"
+    aria-expanded="true"
+    aria-label="{{ name }}"
+    title="{{ close }}"
+    hidden
+  >
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <rect x="1.25" y="2.25" width="13.5" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M2 3h4v10H2z" fill="currentColor" />
+      <path d="M6.25 3v10" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </button>
+  <div
+    class="pane-edge"
+    data-pane="{{ side }}"
+    role="separator"
+    aria-orientation="vertical"
+    aria-controls="{{ target }}"
+    aria-label="{{ width }}"
+    title="{{ text.resize | default: 'Drag to resize, double-click to reset' }}"
+    tabindex="0"
+    hidden
+  ></div>
+{% endfor %}

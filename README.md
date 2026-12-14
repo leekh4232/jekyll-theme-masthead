@@ -16,8 +16,9 @@ A magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs.
 
 - **Front page**: one large lead story, then cards. Category, tag and search results use the same magazine look.
 - **Post header**: the cover image fills the header and the title sits on it. Posts without an image get a plain cover.
-- **Sidebar**: categories and posts form a folder tree of any depth. Open folders stay open from page to page.
-- **Reading tools**: buttons in the top bar change the content width, the text size and light or dark mode, and the choice is remembered.
+- **Sidebar**: categories and posts form a folder tree of any depth. Opening a folder shows one level at a time, and open folders stay open from page to page.
+- **Resizable side columns**: on wide screens, drag the edge of either side column to resize it from 200 to 480px, double-click the edge to reset it, or close the column with its button. The state is remembered.
+- **Reading tools**: buttons in the top bar switch the content between Default (centered, up to 1280px) and Full width, and change the text size of posts and pages and light or dark mode. The choice is remembered.
 - **Tabs**: on wide screens, opened posts stay as tabs and remember the reading position.
 - **Right column**: the table of contents is docked to the edge of the window.
 - **Typography and colors**: Noto Sans KR, an indigo palette for light and dark mode, and code blocks that stay dark in both.
@@ -94,8 +95,9 @@ npm run build
 
 - **첫 화면**: 맨 위 글 하나를 크게 싣고 나머지는 카드로 보여 줍니다. 카테고리, 태그, 검색 결과도 같은 모양입니다.
 - **글 머리**: 대표 이미지를 배경으로 깔고 그 위에 제목을 올립니다. 이미지가 없는 글에는 단색 표지가 나옵니다.
-- **사이드바**: 카테고리와 글을 깊이 제한이 없는 폴더 트리로 보여 줍니다. 펼친 폴더는 페이지를 옮겨도 그대로입니다.
-- **읽기 조절**: 위쪽 줄의 단추로 본문 넓이, 글자 크기, 라이트·다크를 바꿉니다. 고른 값은 다음에도 유지됩니다.
+- **사이드바**: 카테고리와 글을 깊이 제한이 없는 폴더 트리로 보여 줍니다. 폴더를 열면 한 단계만 펼쳐지고, 펼친 폴더는 페이지를 옮겨도 그대로입니다.
+- **사이드바 넓이**: 넓은 화면에서 양쪽 사이드바의 경계를 끌어 200~480px 사이로 조절하고, 두 번 누르면 원래 넓이로 돌아갑니다. 단추로 각각 닫을 수도 있으며, 바꾼 상태는 다음에도 유지됩니다.
+- **읽기 조절**: 위쪽 줄의 단추로 본문 넓이를 기본(최대 1280px, 가운데)과 가득 중에서 고르고, 글과 페이지의 글자 크기와 라이트·다크를 바꿉니다. 고른 값은 다음에도 유지됩니다.
 - **탭**: 넓은 화면에서는 열어 본 글이 탭으로 남고, 읽던 자리를 기억합니다.
 - **오른쪽 목차**: 창 오른쪽에 고정됩니다.
 - **글꼴과 색**: Noto Sans KR과 남색 계열의 라이트·다크 색을 씁니다. 코드 블록은 두 모드에서 모두 어둡습니다.

@@ -5,7 +5,7 @@
  */
 
 const KEY = 'reading';
-const WIDTHS = ['narrow', 'default', 'wide', 'full'];
+const WIDTHS = ['default', 'full'];
 const [MIN, MAX, STEP] = [80, 160, 10];
 
 export function readingTools() {
@@ -41,6 +41,9 @@ export function readingTools() {
     const label = `${$width.dataset.label}: ${names[WIDTHS.indexOf(width)]}`;
     $width.title = label;
     $width.setAttribute('aria-label', label);
+    if (!$original) {
+      return; // lists only have the width button
+    }
     // aria-disabled keeps the keyboard focus on the button
     $smaller.setAttribute('aria-disabled', size <= MIN);
     $larger.setAttribute('aria-disabled', size >= MAX);
@@ -51,7 +54,9 @@ export function readingTools() {
     width = next.width ?? width;
     size = Math.min(MAX, Math.max(MIN, next.size ?? size));
     apply();
-    $status.textContent = next.width ? '' : `${size}%`;
+    if ($status) {
+      $status.textContent = next.width ? '' : `${size}%`;
+    }
     try {
       localStorage.setItem(KEY, JSON.stringify({ width, size }));
     } catch {
@@ -61,9 +66,11 @@ export function readingTools() {
 
   $width.onclick = () =>
     set({ width: WIDTHS[(WIDTHS.indexOf(width) + 1) % WIDTHS.length] });
-  $smaller.onclick = () => set({ size: size - STEP });
-  $original.onclick = () => set({ size: 100 });
-  $larger.onclick = () => set({ size: size + STEP });
+  if ($original) {
+    $smaller.onclick = () => set({ size: size - STEP });
+    $original.onclick = () => set({ size: 100 });
+    $larger.onclick = () => set({ size: size + STEP });
+  }
 
   load();
   window.addEventListener('pageshow', (e) => e.persisted && load());

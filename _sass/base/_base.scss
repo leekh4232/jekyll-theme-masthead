@@ -85,7 +85,7 @@ h1.dynamic-title {
 main,
 #tail-wrapper {
   &.col-12 {
-    max-width: calc(var(--doc-width, #{v.$doc-width}) + 3.5rem);
+    max-width: calc(var(--doc-width, #{v.$doc-width}) + 3rem);
 
     @include bp.xl {
       flex: 1 1 0;
@@ -442,15 +442,11 @@ mjx-container {
   @include mx.pl-pr(0);
 
   @include bp.lg {
-    margin-left: v.$sidebar-width;
-  }
-
-  @include bp.xxxl {
-    margin-left: v.$sidebar-width-large;
+    margin-left: var(--left-w);
   }
 
   @include bp.xl {
-    margin-right: v.$panel-width;
+    margin-right: var(--right-w);
   }
 
   > .container {

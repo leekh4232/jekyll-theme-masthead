@@ -50,6 +50,11 @@ search {
   @include bp.lg {
     max-width: v.$main-content-max-width;
     justify-content: start !important;
+
+    /* Clear the floating left sidebar button and line up with the content */
+    .content {
+      padding-left: 1.5rem;
+    }
   }
 }
 

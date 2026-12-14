@@ -1,7 +1,7 @@
 import { TocMobile as mobile } from './toc/toc-mobile';
 import { TocDesktop as desktop } from './toc/toc-desktop';
 
-// The right column is hidden on small screens and when the content is widened
+// The right column is hidden on small screens
 const $panel = document.getElementById('panel-wrapper');
 const isDesktop = () => $panel.offsetWidth > 0;
 

@@ -31,12 +31,26 @@ open_tabs:
 reading:
   label: Reading options
   width: Content width
-  widths: Narrow,Default,Wide,Full
+  widths: Default,Full
   smaller: Smaller text
   reset: Reset
   original: Original text size
   larger: Larger text
   mode: Switch between light and dark
+
+# the edges and buttons of the side columns (desktop)
+side_panes:
+  resize: Drag to resize, double-click to reset
+  left:
+    name: Left sidebar
+    open: Open left sidebar
+    close: Close left sidebar
+    width: Left sidebar width
+  right:
+    name: Right sidebar
+    open: Open right sidebar
+    close: Close right sidebar
+    width: Right sidebar width
 
 panel:
   lastmod: Recently Updated

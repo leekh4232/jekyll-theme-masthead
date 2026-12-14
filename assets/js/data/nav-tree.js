@@ -87,8 +87,18 @@ permalink: /:path/nav-tree.js
     folders.forEach((li) => show(li, open.includes(li.dataset.path)));
   }
 
+  /* Opening a folder shows one level only, so subfolders opened before are closed */
+  function openOne(li) {
+    li.querySelectorAll('li[data-path]').forEach((child) => show(child, false));
+    show(li, true);
+  }
+
   function toggle(li, on) {
-    show(li, on);
+    if (on) {
+      openOne(li);
+    } else {
+      show(li, false);
+    }
     save();
   }
 
@@ -135,7 +145,8 @@ permalink: /:path/nav-tree.js
     if (li) {
       current = li.querySelector('a');
       current.setAttribute('aria-current', 'page');
-      for (let up = li; up; up = up.parentElement.closest('li[data-path]')) {
+      openOne(li);
+      for (let up = li.parentElement.closest('li[data-path]'); up; up = up.parentElement.closest('li[data-path]')) {
         show(up, true);
       }
     }
@@ -167,7 +178,7 @@ permalink: /:path/nav-tree.js
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       links[links.indexOf(own) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
-    } else if (e.key === 'ArrowRight' && isFolder) {
+    } else if (e.key === 'ArrowRight' && isFolder && !isOpen(li)) {
       toggle(li, true);
     } else if (e.key === 'ArrowLeft') {
       if (isFolder && isOpen(li)) {

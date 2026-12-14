@@ -73,8 +73,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   {% endunless %}
 
+  {% comment %} The build time in the theme's own CSS and JS addresses keeps old cached files from being mixed with new pages {% endcomment %}
   <!-- Theme style -->
-  <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <!-- Web Font -->
   <link rel="stylesheet" href="{{ site.data.origin[type].webfonts | relative_url }}">
@@ -99,9 +100,9 @@
 
   <!-- Scripts -->
 
-  <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
-  {% comment %} Apply the stored content width and text size before the first paint. See reading-tools.html {% endcomment %}
+  {% comment %} Apply the stored content width, text size and sidebar state before the first paint. See reading-tools.html and side-panes.html {% endcomment %}
   <script>
     (function (root) {
       root.classList.add('js');
@@ -109,6 +110,14 @@
         var saved = JSON.parse(localStorage.getItem('reading')) || {};
         root.dataset.width = saved.width || 'default';
         root.style.setProperty('--fs', (saved.size || 100) / 100);
+      } catch (e) {}
+      try {
+        var panes = JSON.parse(localStorage.getItem('panes')) || {};
+        ['left', 'right'].forEach(function (side) {
+          var pane = panes[side] || {};
+          if (pane.width > 0) root.style.setProperty('--' + side + '-user', pane.width + 'px');
+          if (pane.closed === true) root.dataset[side] = 'closed';
+        });
       } catch (e) {}
     })(document.documentElement);
   </script>
@@ -120,7 +129,7 @@
     {% if site.pwa.enabled %}
       <script
         defer
-        src="{{ '/app.min.js' | relative_url }}?baseurl={{ site.baseurl | default: '' }}&register={{ site.pwa.cache.enabled }}"
+        src="{{ '/app.min.js' | relative_url }}?baseurl={{ site.baseurl | default: '' }}&register={{ site.pwa.cache.enabled }}&v={{ site.time | date: '%s' }}"
       ></script>
     {% endif %}
 

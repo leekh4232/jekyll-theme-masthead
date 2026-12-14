@@ -85,17 +85,12 @@
   }
 }
 
-/* Content width of posts and pages. The right column and the top bar stay in place */
+/* Room for the content: the window without both side columns and the gutters */
+$doc-room: calc(100vw - var(--left-w) - var(--right-w) - 5.5rem);
+
+/* Full: use all the room between the side columns. The right column and the top bar stay in place */
 @include bp.lg {
-  [data-width='narrow'] .is-doc {
-    --doc-width: 700px;
-  }
-
-  [data-width='wide'] .is-doc {
-    --doc-width: 1100px;
-  }
-
-  [data-width='full'] #main-wrapper.is-doc {
+  [data-width='full'] #main-wrapper {
     --doc-width: 100%;
 
     > .container {
@@ -110,66 +105,17 @@
   }
 }
 
-/* the cover would grow as tall as the window */
+/* Otherwise the cover and the lead image would grow as tall as the window */
 @include bp.xl {
-  [data-width='full'] .mag-hero:not(.no-cover) {
+  .mag-hero:not(.no-cover) {
     aspect-ratio: auto;
-    min-height: min(560px, (100vw - 600px) * 0.525);
-  }
-}
-
-/* Laptop screens have no room to widen next to the right column, so Wide and Full fold it. The table of contents then opens from the button above the text, as on small screens */
-@include bp.between(bp.get(xl), 1749px) {
-  :is([data-width='wide'], [data-width='full']) {
-    &.has-tabs {
-      scroll-padding-top: calc(v.$tabs-height + v.$topbar-height);
-    }
-
-    &.has-tabs #toc-bar:not(.invisible) {
-      top: v.$tabs-height;
-    }
-
-    #main-wrapper.is-doc {
-      margin-right: 0;
-
-      > .container {
-        max-width: none;
-      }
-
-      /* keep the buttons where they are while clicking */
-      #topbar-wrapper {
-        max-width: none;
-        padding-right: v.$panel-width;
-      }
-
-      #open-tabs {
-        right: 0;
-      }
-
-      #panel-wrapper {
-        display: none;
-      }
-
-      #toc-bar {
-        display: flex !important;
-      }
-
-      #toc-solo-trigger {
-        display: inline-block !important;
-      }
-
-      #back-to-top {
-        right: 1.5rem;
-      }
-    }
+    min-height: calc(
+      min(560px, #{$doc-room} * 0.525) * var(--cover-scale)
+    );
   }
 
-  /* halfway between Default and Full */
-  [data-width='wide'] #main-wrapper.is-doc {
-    --doc-width: min(1100px, 100vw - 468px);
-  }
-
-  [data-width='full'] .mag-hero:not(.no-cover) {
-    min-height: min(560px, (100vw - 336px) * 0.525);
+  .is-lead .mag-cover {
+    aspect-ratio: auto;
+    height: min(560px, (#{$doc-room} + 8px) * 0.525);
   }
 }

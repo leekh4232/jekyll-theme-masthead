@@ -24,7 +24,7 @@
   }
 
   @include bp.xl {
-    right: calc(v.$panel-width + 1.5rem);
+    right: calc(var(--right-w) + 1.5rem);
   }
 
   &:hover {

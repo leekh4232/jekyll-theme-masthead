@@ -13,7 +13,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   top: 0;
   left: 0;
   height: 100%;
-  width: v.$sidebar-width;
+  width: max(#{v.$pane-min-width}, var(--left-w)); /* keeps its width when closed, so the tree does not lose its scroll position */
   background: var(--sidebar-bg);
   color: var(--sidebar-muted-color);
   font-family: v.$font-family-side;

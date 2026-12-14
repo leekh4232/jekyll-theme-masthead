@@ -39,7 +39,12 @@ class Theme {
   }
 
   static get #mode() {
-    return localStorage.getItem(this.#modeKey);
+    try {
+      return localStorage.getItem(this.#modeKey);
+    } catch {
+      // storage is blocked: use what the page shows now
+      return document.documentElement.getAttribute(this.#modeAttr);
+    }
   }
 
   static get #isDarkMode() {
@@ -106,12 +111,20 @@ class Theme {
 
   static #setDark() {
     document.documentElement.setAttribute(this.#modeAttr, this.DARK);
-    localStorage.setItem(this.#modeKey, this.DARK);
+    this.#save(this.DARK);
   }
 
   static #setLight() {
     document.documentElement.setAttribute(this.#modeAttr, this.LIGHT);
-    localStorage.setItem(this.#modeKey, this.LIGHT);
+    this.#save(this.LIGHT);
+  }
+
+  static #save(mode) {
+    try {
+      localStorage.setItem(this.#modeKey, mode);
+    } catch {
+      // storage is blocked
+    }
   }
 
   /**

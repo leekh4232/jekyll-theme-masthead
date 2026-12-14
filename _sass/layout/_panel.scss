@@ -33,7 +33,7 @@
   @include bp.xl {
     position: fixed;
     inset: 0 0 0 auto;
-    width: v.$panel-width;
+    width: max(#{v.$pane-min-width}, var(--right-w));
     padding: 1rem 0.5rem 2rem 1rem !important;
     overflow-y: auto;
     border-left: 1px solid var(--main-border-color);

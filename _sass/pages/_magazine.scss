@@ -323,13 +323,17 @@ $cover-ratio: math.div(40, 21);
   /* text over the image is white in both modes */
   --heading-color: #ffffff;
 
+  /* The cover grows with the text size, but only half as fast, so the title stays on the first screen */
+  --cover-scale: calc((1 + var(--fs, 1)) / 2);
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip; /* with hidden, a long title is cut off instead of stretching the cover */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: $cover-ratio; /* grows with long titles */
+  aspect-ratio: calc(#{$cover-ratio} / var(--cover-scale)); /* grows with long titles */
   margin: 1.5rem 0 2.5rem;
   border-radius: 12px;
   background: #141a2a;
@@ -480,7 +484,7 @@ $cover-ratio: math.div(40, 21);
   }
 
   .mag-hero {
-    aspect-ratio: 1;
+    aspect-ratio: calc(1 / var(--cover-scale));
     margin: 1rem 0 1.75rem;
 
     .mag-caption {
