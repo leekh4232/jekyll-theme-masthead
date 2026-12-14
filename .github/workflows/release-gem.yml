@@ -1,0 +1,24 @@
+name: Publish gem
+
+# Uses RubyGems trusted publishing, so no token is stored in the repository.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  push:
+    # Sites made from the template must not publish
+    if: github.repository == 'leekh4232/jekyll-theme-masthead'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - run: |
+          gem build jekyll-theme-masthead.gemspec
+          gem push jekyll-theme-masthead-*.gem

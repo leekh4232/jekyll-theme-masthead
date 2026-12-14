@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
   spec.license       = "MIT"
 
   spec.files         = `git ls-files -z`.split("\x0").select { |f|
-    f.match(%r!^((_(includes|layouts|sass|(data\/(locales|origin)))|assets)\/|README|LICENSE|THIRD_PARTY_NOTICES)!i)
+    f.match(%r!^((_(includes|layouts|sass|plugins|(data\/(locales|origin)))|assets|lib)\/|_data\/(contact|media|share)\.yml|README|LICENSE|THIRD_PARTY_NOTICES)!i)
   }
 
   spec.metadata = {

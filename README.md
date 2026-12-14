@@ -45,6 +45,21 @@ You need Ruby 3.1 or later (3.x) with [Bundler](https://bundler.io), and Git. No
 
 3. Open <http://127.0.0.1:4000>.
 
+### Install as a gem
+
+Use this for a site that should get theme updates with `bundle update`.
+
+1. Add the theme to the `Gemfile`. The `:jekyll_plugins` group is needed for the folder categories.
+
+   ```ruby
+   group :jekyll_plugins do
+     gem "jekyll-theme-masthead"
+   end
+   ```
+
+2. Copy `_config.yml`, `index.html` and the `_tabs` folder from this repository into the site.
+3. Run `bundle install`, then `bundle exec jekyll serve`.
+
 ## Make it yours
 
 1. Edit `title`, `tagline`, `lang`, `timezone`, `github`, `twitter` and `social` in `_config.yml`.
@@ -123,6 +138,21 @@ Ruby 3.1 이상(3.x)과 [Bundler](https://bundler.io), Git이 필요합니다. N
    ```
 
 3. <http://127.0.0.1:4000>을 엽니다.
+
+#### gem으로 설치하기
+
+테마 업데이트를 `bundle update`로 받고 싶을 때 씁니다.
+
+1. `Gemfile`에 테마를 넣습니다. 폴더 이름으로 카테고리를 만들려면 `:jekyll_plugins` 그룹에 넣어야 합니다.
+
+   ```ruby
+   group :jekyll_plugins do
+     gem "jekyll-theme-masthead"
+   end
+   ```
+
+2. 이 저장소의 `_config.yml`, `index.html`, `_tabs` 폴더를 사이트에 복사합니다.
+3. `bundle install`과 `bundle exec jekyll serve`를 차례로 실행합니다.
 
 ### 내 사이트로 바꾸기
 
