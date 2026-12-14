@@ -1,6 +1,6 @@
 {
   "name": "jekyll-theme-masthead",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Masthead: a magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs, based on Chirpy 7.2.4 by Cotes Chung.",
   "repository": {
