@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "jekyll-theme-masthead"
-  spec.version       = "1.1.0"
+  spec.version       = "1.1.1"
   spec.authors       = ["Lee Kwangho"]
 
   spec.summary       = "Masthead: a magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs, based on Chirpy 7.2.4 by Cotes Chung."
