@@ -55,7 +55,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 18px 18px 14px;
+    padding: 20px 18px 16px;
   }
 
   #avatar {
@@ -74,7 +74,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
   .site-title {
     color: var(--site-title-color);
-    font-size: 18px;
+    font-size: 19.5px;
     font-weight: 700;
     line-height: 1.25;
     word-break: keep-all;
@@ -82,7 +82,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
   .site-subtitle {
     margin-top: 2px;
-    font-size: 12.5px;
+    font-size: 14px;
     color: var(--site-subtitle-color);
   }
 
@@ -129,15 +129,15 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 46px;
+    min-height: 52px;
     padding: 0 12px;
     border-radius: $radius;
-    font-size: 14.5px;
+    font-size: 16px;
     font-weight: 500;
 
     i {
       width: 18px;
-      font-size: 15px;
+      font-size: 16.5px;
       text-align: center;
     }
   }
@@ -146,7 +146,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     @extend %hover;
 
     width: 44px;
-    height: 44px;
+    height: 50px;
     margin-left: 2px;
     padding: 0;
     border: 0;
@@ -155,7 +155,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     color: inherit;
 
     i {
-      font-size: 13px;
+      font-size: 14.5px;
       transition: transform 0.18s ease-out;
     }
 
@@ -167,7 +167,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   /* Category tree. Each level is indented, less so from the fifth on to keep room for the names */
   .nav-sub {
     width: 100%;
-    margin: 2px 0 8px;
+    margin: 3px 0 10px;
     padding-left: 6px;
 
     &[hidden],
@@ -198,7 +198,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
       flex: none;
       width: 24px;
-      height: 32px;
+      height: 38px;
       padding: 0;
       border: 0;
       border-radius: $radius;
@@ -206,7 +206,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       color: inherit;
 
       i {
-        font-size: 11px;
+        font-size: 12.5px;
         transition: transform 0.18s ease-out;
       }
 
@@ -223,10 +223,10 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       align-items: center;
       gap: 6px;
       min-width: 0;
-      min-height: 32px;
+      min-height: 38px;
       padding: 0 8px 0 4px;
       border-radius: $radius;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 500;
 
       span {
@@ -239,9 +239,9 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
         display: block;
         min-height: 0;
         margin-left: 4px;
-        padding: 6px 8px;
+        padding: 9px 8px;
         overflow: hidden;
-        font-size: 13px;
+        font-size: 14.5px;
         font-weight: 400;
         line-height: 1.4;
         text-overflow: ellipsis;
@@ -258,21 +258,21 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     @media (hover: none) {
       button {
         width: 36px;
-        height: 44px;
+        height: 48px;
       }
 
       a {
-        min-height: 44px;
+        min-height: 48px;
 
         &.nav-file {
-          padding-block: 12px;
+          padding-block: 14px;
         }
       }
     }
 
     small {
       margin-left: auto;
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--side-title);
     }
   }
@@ -296,7 +296,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       border: 1px solid var(--side-line);
       border-radius: $radius;
       background-color: var(--sidebar-btn-bg);
-      font-size: 14px;
+      font-size: 15.5px;
     }
 
     .icon-border {
