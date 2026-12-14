@@ -19,6 +19,9 @@ jobs:
         with:
           ruby-version: 3.3
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          # RubyGems.org account ID; the first push of a new gem is rejected without it
+          owner: "258346"
       - run: |
           gem build jekyll-theme-masthead.gemspec
           gem push jekyll-theme-masthead-*.gem
