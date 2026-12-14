@@ -38,8 +38,9 @@
       display: none;
     }
 
-    @include bp.between(bp.get(lg), calc(#{bp.get(xl)} - 1px)) {
-      width: 65%;
+    @include bp.lg {
+      flex: 1 1 0;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       word-break: keep-all;
@@ -62,7 +63,8 @@
   font-weight: 600;
   color: var(--topbar-text-color);
   text-align: center;
-  width: 70%;
+  flex: 1 1 0;
+  min-width: 0;
   word-break: keep-all;
 
   @include bp.lt(bp.get(lg)) {

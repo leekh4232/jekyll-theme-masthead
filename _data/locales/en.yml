@@ -27,6 +27,17 @@ open_tabs:
   label: Open posts
   close: Close tab
 
+# the buttons for reading options in the top bar
+reading:
+  label: Reading options
+  width: Content width
+  widths: Narrow,Default,Wide,Full
+  smaller: Smaller text
+  reset: Reset
+  original: Original text size
+  larger: Larger text
+  mode: Switch between light and dark
+
 panel:
   lastmod: Recently Updated
   trending_tags: Trending Tags

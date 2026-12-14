@@ -52,15 +52,8 @@
         <!-- .nav-item -->
 
         {% if tab.layout == 'categories' %}
-          {% assign current = page.categories[0] %}
-          {% if page.layout == 'category' %}
-            {% assign current = page.title %}
-          {% endif %}
-          {% assign leaf = page.categories | last %}
           <li class="nav-sub" id="sidebar-categories">
-            <ul>
-              {% include_cached sidebar-categories.html current=current leaf=leaf %}
-            </ul>
+            {% include_cached sidebar-categories.html %}
           </li>
         {% endif %}
       {% endfor %}
@@ -68,16 +61,6 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
-    {% unless site.theme_mode %}
-      <button type="button" class="btn btn-link nav-link" aria-label="Switch Mode" id="mode-toggle">
-        <i class="fas fa-adjust"></i>
-      </button>
-
-      {% if site.data.contact.size > 0 %}
-        <span class="icon-border"></span>
-      {% endif %}
-    {% endunless %}
-
     {% for entry in site.data.contact %}
       {% case entry.type %}
         {% when 'github', 'twitter' %}
@@ -122,3 +105,5 @@
   <!-- .sidebar-bottom -->
 </aside>
 <!-- #sidebar -->
+
+<script src="{{ '/assets/js/data/nav-tree.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

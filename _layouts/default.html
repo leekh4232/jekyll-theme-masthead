@@ -19,7 +19,10 @@ layout: compress
   <body>
     {% include sidebar.html lang=lang %}
 
-    <div id="main-wrapper" class="d-flex justify-content-center">
+    <div
+      id="main-wrapper"
+      class="d-flex justify-content-center{% if page.layout == 'post' or page.layout == 'page' %}{{ " is-doc" }}{% endif %}"
+    >
       {% include open-tabs.html lang=lang %}
       <div class="container d-flex flex-column px-xxl-5">
         {% include topbar.html lang=lang %}

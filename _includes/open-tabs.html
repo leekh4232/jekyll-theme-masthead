@@ -123,13 +123,5 @@
         close(links[i].getAttribute('href'));
       }
     });
-
-    /* mark the current post in the sidebar and scroll it into view */
-    const item = [...document.querySelectorAll('#sidebar .nav-posts a')].find((a) => a.pathname === here);
-    if (item) {
-      item.setAttribute('aria-current', 'page');
-      const box = item.closest('nav');
-      box.scrollTop = item.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3;
-    }
   })();
 </script>

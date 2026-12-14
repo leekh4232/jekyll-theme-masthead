@@ -27,6 +27,17 @@ open_tabs:
   label: 열린 글
   close: 탭 닫기
 
+# the buttons for reading options in the top bar
+reading:
+  label: 읽기 조절
+  width: 본문 넓이
+  widths: 좁게,기본,넓게,가득
+  smaller: 글자 작게
+  reset: 원본
+  original: 글자 원래 크기
+  larger: 글자 크게
+  mode: 라이트/다크 전환
+
 panel:
   lastmod: 최근 업데이트
   trending_tags: 인기 태그

@@ -1,29 +1,52 @@
-<!-- Top-level categories. Called with include_cached, so it renders once per current/leaf pair -->
-{% assign sort_categories = site.categories | sort %}
-{% for category in sort_categories %}
-  {% assign name = category | first %}
-  {% assign posts = category | last %}
-  {% if name == posts[0].categories[0] %}
-    <li>
-      <a
-        href="{{ site.baseurl }}/categories/{{ name | slugify | url_encode }}/"
-        {% if name == include.current %}
-          class="active"
-        {% endif %}
-      >
-        <span>{{ name }}</span>
-        <small>{{ posts | size }}</small>
-      </a>
+{%- comment -%}
+  Category tree of the sidebar: folders only, at any depth. The same on every page, so call it with include_cached.
+  assets/js/data/nav-tree.js adds the posts and the buttons. Without JavaScript all folders stay open as links.
+  A tab character joins the names, as it sorts before any other character and keeps subfolders under their parent.
+{%- endcomment -%}
+{% assign sep = '%09' | url_decode %}
+{% assign folders = '' | split: '' %}
+{% for post in site.posts %}
+  {% assign path = '' %}
+  {% for name in post.categories %}
+    {% assign path = path | append: sep | append: name %}
+    {% unless folders contains path %}
+      {% assign folders = folders | push: path %}
+    {% endunless %}
+  {% endfor %}
+{% endfor %}
+{% assign folders = folders | sort %}
+{% assign level = 0 %}
+{% for path in folders %}
+  {% assign names = path | split: sep %}
+  {% assign depth = names.size | minus: 1 %}
+  {% assign name = names | last %}
 
-      <!-- While reading a post, list its siblings like a file explorer -->
-      {% if name == include.current and include.leaf %}
-        <ul class="nav-posts">
-          {% assign siblings = site.categories[include.leaf] | sort: 'path' %}
-          {% for item in siblings %}
-            <li><a href="{{ item.url | relative_url }}" title="{{ item.title | escape }}">{{ item.title }}</a></li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </li>
+  {% if depth > level %}
+    <ul>
+  {% else %}
+    {% for i in (depth..level) %}
+      </li>
+      {% unless forloop.last %}</ul>{% endunless %}
+    {% endfor %}
   {% endif %}
+  {% assign level = depth %}
+
+  {% assign count = 0 %}
+  {% for post in site.categories[name] %}
+    {% assign full = post.categories | join: sep | prepend: sep | append: sep %}
+    {% assign head = path | append: sep %}
+    {% assign start = full | slice: 0, head.size %}
+    {% if start == head %}
+      {% assign count = count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+
+  <li data-path="{{ path | replace: '/', '∕' | replace: sep, '/' | remove_first: '/' | escape }}">
+    <a href="{{ site.baseurl }}/categories/{{ name | slugify | url_encode }}/">
+      <span>{{ name }}</span>
+      <small>{{ count }}</small>
+    </a>
+{% endfor %}
+{% for i in (1..level) %}
+  </li></ul>
 {% endfor %}

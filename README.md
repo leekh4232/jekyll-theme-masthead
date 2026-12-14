@@ -16,7 +16,8 @@ A magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs.
 
 - **Front page**: one large lead story, then cards. Category, tag and search results use the same magazine look.
 - **Post header**: the cover image fills the header and the title sits on it. Posts without an image get a plain cover.
-- **Sidebar**: categories unfold in place, and the posts next to the current one are listed like files in a folder.
+- **Sidebar**: categories and posts form a folder tree of any depth. Open folders stay open from page to page.
+- **Reading tools**: buttons in the top bar change the content width, the text size and light or dark mode, and the choice is remembered.
 - **Tabs**: on wide screens, opened posts stay as tabs and remember the reading position.
 - **Right column**: the table of contents is docked to the edge of the window.
 - **Typography and colors**: Noto Sans KR, an indigo palette for light and dark mode, and code blocks that stay dark in both.
@@ -52,6 +53,17 @@ You need Ruby 3.1 or later (3.x) with [Bundler](https://bundler.io), and Git. No
 
 Analytics and comments are off. Fill in an ID under `analytics`, or a `provider` and its options under `comments`, to turn them on.
 
+## Folders in the sidebar
+
+There are two ways to place a post in the tree, at any depth.
+
+- **Categories**: list the folders from top to bottom, such as `categories: [Guide, Writing, Layout]`.
+- **Folders**: leave `categories` out and save the file as `_posts/Guide/Writing/Layout/2026-11-30-my-post.md`. `_plugins/folder-categories.rb` reads the categories from the path.
+
+Folders are sorted by name, so start the names with numbers of the same length (`01`, `02`, ... `10`) to set the order. Posts are sorted by file path. Add `nav_order: 1` to a post to set its place yourself.
+
+Two folders with the same name in different places share one category page, because the address contains only the name (`/categories/layout/`).
+
 ## Deploy to GitHub Pages
 
 1. In your repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
@@ -82,7 +94,8 @@ npm run build
 
 - **첫 화면**: 맨 위 글 하나를 크게 싣고 나머지는 카드로 보여 줍니다. 카테고리, 태그, 검색 결과도 같은 모양입니다.
 - **글 머리**: 대표 이미지를 배경으로 깔고 그 위에 제목을 올립니다. 이미지가 없는 글에는 단색 표지가 나옵니다.
-- **사이드바**: 카테고리를 그 자리에서 펼치고, 읽는 글과 같은 분류의 글을 폴더 속 파일처럼 보여 줍니다.
+- **사이드바**: 카테고리와 글을 깊이 제한이 없는 폴더 트리로 보여 줍니다. 펼친 폴더는 페이지를 옮겨도 그대로입니다.
+- **읽기 조절**: 위쪽 줄의 단추로 본문 넓이, 글자 크기, 라이트·다크를 바꿉니다. 고른 값은 다음에도 유지됩니다.
 - **탭**: 넓은 화면에서는 열어 본 글이 탭으로 남고, 읽던 자리를 기억합니다.
 - **오른쪽 목차**: 창 오른쪽에 고정됩니다.
 - **글꼴과 색**: Noto Sans KR과 남색 계열의 라이트·다크 색을 씁니다. 코드 블록은 두 모드에서 모두 어둡습니다.
@@ -117,6 +130,17 @@ Ruby 3.1 이상(3.x)과 [Bundler](https://bundler.io), Git이 필요합니다. N
 4. `_posts`의 예시 글과 `assets/img/covers`의 그림을 지우고 내 글을 넣습니다.
 
 방문 통계와 댓글은 꺼져 있습니다. 쓰려면 `_config.yml`의 `analytics`에 ID를 넣거나 `comments`에 `provider`와 설정값을 넣습니다.
+
+### 사이드바 폴더
+
+글을 트리에 넣는 방법은 두 가지이고, 깊이에 제한이 없습니다.
+
+- **카테고리**: `categories: [Guide, Writing, Layout]`처럼 위 폴더부터 차례로 적습니다.
+- **폴더**: `categories`를 쓰지 않고 파일을 `_posts/Guide/Writing/Layout/2026-11-30-my-post.md`에 저장합니다. `_plugins/folder-categories.rb`가 경로에서 카테고리를 읽습니다.
+
+폴더는 이름순으로 놓입니다. 순서를 정하려면 이름 앞에 `01`, `02`, `10`처럼 자릿수를 맞춘 번호를 붙입니다. 글은 파일 경로순이며, 글 머리말에 `nav_order: 1`을 적으면 순서를 직접 정할 수 있습니다.
+
+이름이 같은 폴더는 위치가 달라도 카테고리 화면 하나를 함께 씁니다. 주소에 이름만 들어가기 때문입니다(`/categories/layout/`).
 
 ### GitHub Pages에 배포하기
 

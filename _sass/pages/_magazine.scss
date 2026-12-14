@@ -386,7 +386,7 @@ $cover-ratio: math.div(40, 21);
     @include headline;
 
     margin: 0;
-    font-size: clamp(1.875rem, 1.25rem + 2.6vw, 3rem);
+    font-size: calc(clamp(1.875rem, 1.25rem + 2.6vw, 3rem) * var(--fs, 1));
     line-height: 1.2;
     text-wrap: balance;
   }
@@ -395,7 +395,7 @@ $cover-ratio: math.div(40, 21);
     max-width: 42rem;
     margin: 0.8rem 0 0;
     color: rgba(255, 255, 255, 0.9);
-    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    font-size: calc(clamp(1.0625rem, 1rem + 0.4vw, 1.25rem) * var(--fs, 1));
     line-height: 1.6;
   }
 

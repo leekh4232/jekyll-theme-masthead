@@ -85,7 +85,7 @@ h1.dynamic-title {
 main,
 #tail-wrapper {
   &.col-12 {
-    max-width: calc(v.$doc-width + 3.5rem);
+    max-width: calc(var(--doc-width, #{v.$doc-width}) + 3.5rem);
 
     @include bp.xl {
       flex: 1 1 0;

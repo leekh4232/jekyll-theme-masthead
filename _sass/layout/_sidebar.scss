@@ -13,15 +13,11 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   top: 0;
   left: 0;
   height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   width: v.$sidebar-width;
   background: var(--sidebar-bg);
   color: var(--sidebar-muted-color);
   font-family: v.$font-family-side;
   line-height: 1.35;
-  scrollbar-width: thin;
-  scrollbar-color: var(--side-line) transparent;
 
   @include bp.lt(bp.get(lg)) {
     width: min(300px, 86vw);
@@ -97,7 +93,12 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   }
 
   nav {
+    min-height: 0;
     padding: 6px 10px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--side-line) transparent;
   }
 
   .nav-item {
@@ -163,59 +164,81 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     }
   }
 
-  /* sub list with a guide line on the left */
+  /* Category tree. Each level is indented, less so from the fifth on to keep room for the names */
   .nav-sub {
-    position: relative;
     width: 100%;
     margin: 2px 0 8px;
-    padding-left: 30px;
+    padding-left: 6px;
 
-    &[hidden] {
+    &[hidden],
+    [hidden] {
       display: none;
     }
 
-    &::before {
-      content: '';
-      position: absolute;
-      left: 21px;
-      top: 4px;
-      bottom: 4px;
-      width: 1px;
-      background: var(--side-line);
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    ul ul {
+      flex: 0 0 calc(100% - 12px);
+      min-width: 0;
+      margin-left: 12px;
+      border-left: 1px solid var(--side-line);
+    }
+
+    ul ul ul ul ul {
+      flex-basis: calc(100% - 3px);
+      margin-left: 3px;
+    }
+
+    button {
+      @extend %hover;
+
+      flex: none;
+      width: 24px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: $radius;
+      background: transparent;
+      color: inherit;
+
+      i {
+        font-size: 11px;
+        transition: transform 0.18s ease-out;
+      }
+
+      &[aria-expanded='true'] i {
+        transform: rotate(90deg);
+      }
     }
 
     a {
       @extend %hover;
 
       display: flex;
+      flex: 1 1 0;
       align-items: center;
       gap: 6px;
-      min-height: 34px;
-      padding: 0 12px;
+      min-width: 0;
+      min-height: 32px;
+      padding: 0 8px 0 4px;
       border-radius: $radius;
       font-size: 13.5px;
       font-weight: 500;
 
-      @media (hover: none) {
-        min-height: 44px;
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      &.active {
-        color: var(--side-active-ink);
-        background-color: var(--side-active);
-        font-weight: 600;
-      }
-    }
-
-    .nav-posts {
-      margin: 2px 0 6px 12px;
-      padding: 0 0 0 6px;
-      border-left: 1px solid var(--side-line);
-      list-style: none;
-
-      a {
+      &.nav-file {
         display: block;
         min-height: 0;
+        margin-left: 4px;
         padding: 6px 8px;
         overflow: hidden;
         font-size: 13px;
@@ -223,11 +246,26 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
         line-height: 1.4;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
 
-        &[aria-current] {
-          color: var(--side-active-ink);
-          background-color: var(--side-active);
-          font-weight: 600;
+      &[aria-current] {
+        color: var(--side-active-ink);
+        background-color: var(--side-active);
+        font-weight: 600;
+      }
+    }
+
+    @media (hover: none) {
+      button {
+        width: 36px;
+        height: 44px;
+      }
+
+      a {
+        min-height: 44px;
+
+        &.nav-file {
+          padding-block: 12px;
         }
       }
     }
@@ -244,8 +282,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     padding: 12px 14px;
     border-top: 1px solid var(--side-line);
 
-    a,
-    #mode-toggle {
+    a {
       @extend %hover;
       @extend %sidebar-links;
 

@@ -29,7 +29,7 @@
   pre {
     margin-bottom: 0;
     font-family: v.$font-family-code;
-    font-size: v.$code-font-size;
+    font-size: calc(#{v.$code-font-size} * var(--fs, 1));
     line-height: 1.5;
     word-wrap: normal; /* Fixed Safari overflow-x */
   }

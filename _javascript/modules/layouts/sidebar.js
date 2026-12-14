@@ -14,18 +14,6 @@ class SidebarUtil {
   }
 }
 
-// Fold and unfold the category list
-function initSubMenu() {
-  document.querySelectorAll('#sidebar .sub-trigger').forEach((btn) => {
-    const list = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', () => {
-      list.hidden = !list.hidden;
-      btn.setAttribute('aria-expanded', String(!list.hidden));
-    });
-  });
-}
-
 export function initSidebar() {
-  initSubMenu();
   $trigger.onclick = $mask.onclick = () => SidebarUtil.toggle();
 }

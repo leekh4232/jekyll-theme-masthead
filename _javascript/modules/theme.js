@@ -39,7 +39,7 @@ class Theme {
   }
 
   static get #mode() {
-    return sessionStorage.getItem(this.#modeKey);
+    return localStorage.getItem(this.#modeKey);
   }
 
   static get #isDarkMode() {
@@ -76,10 +76,7 @@ class Theme {
     }
 
     this.#darkMedia.addEventListener('change', () => {
-      const lastMode = this.#mode;
-      this.#clearMode();
-
-      if (lastMode !== this.visualState) {
+      if (!this.#hasMode) {
         this.#notify();
       }
     });
@@ -99,27 +96,22 @@ class Theme {
    * Flips the current theme mode
    */
   static flip() {
-    if (this.#hasMode) {
-      this.#clearMode();
+    if (this.visualState === this.DARK) {
+      this.#setLight();
     } else {
-      this.#sysDark ? this.#setLight() : this.#setDark();
+      this.#setDark();
     }
     this.#notify();
   }
 
   static #setDark() {
     document.documentElement.setAttribute(this.#modeAttr, this.DARK);
-    sessionStorage.setItem(this.#modeKey, this.DARK);
+    localStorage.setItem(this.#modeKey, this.DARK);
   }
 
   static #setLight() {
     document.documentElement.setAttribute(this.#modeAttr, this.LIGHT);
-    sessionStorage.setItem(this.#modeKey, this.LIGHT);
-  }
-
-  static #clearMode() {
-    document.documentElement.removeAttribute(this.#modeAttr);
-    sessionStorage.removeItem(this.#modeKey);
+    localStorage.setItem(this.#modeKey, this.LIGHT);
   }
 
   /**

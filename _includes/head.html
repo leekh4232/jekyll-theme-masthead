@@ -101,6 +101,18 @@
 
   <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
 
+  {% comment %} Apply the stored content width and text size before the first paint. See reading-tools.html {% endcomment %}
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      try {
+        var saved = JSON.parse(localStorage.getItem('reading')) || {};
+        root.dataset.width = saved.width || 'default';
+        root.style.setProperty('--fs', (saved.size || 100) / 100);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
   {% include js-selector.html lang=lang %}
 
   {% if jekyll.environment == 'production' %}
