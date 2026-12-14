@@ -13,6 +13,7 @@
 <script>
   (function () {
     const KEY = 'open-tabs';
+    const MAX = 5;
     const nav = document.getElementById('open-tabs');
     const list = nav.firstElementChild;
     const here = location.pathname;
@@ -85,6 +86,8 @@
       const tabs = load();
       if (wide.matches && nav.dataset.title && !tabs.some((t) => t.url === here)) {
         tabs.push({ url: here, title: nav.dataset.title, y: 0 });
+        /* a sixth post closes the tab opened first */
+        tabs.splice(0, tabs.length - MAX);
         save(tabs);
       }
       draw(tabs);

@@ -19,7 +19,7 @@ A magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs.
 - **Sidebar**: categories and posts form a folder tree of any depth. Opening a folder shows one level at a time, and open folders stay open from page to page.
 - **Resizable side columns**: on wide screens, drag the edge of either side column to resize it from 200 to 480px, double-click the edge to reset it, or close the column with its button. The state is remembered.
 - **Reading tools**: buttons in the top bar switch the content between Default (centered, up to 1280px) and Full width, and change the text size of posts and pages and light or dark mode. The choice is remembered.
-- **Tabs**: on wide screens, opened posts stay as tabs and remember the reading position.
+- **Tabs**: on wide screens, up to five opened posts stay as tabs and remember the reading position.
 - **Right column**: the table of contents is docked to the edge of the window.
 - **Typography and colors**: Noto Sans KR, an indigo palette for light and dark mode, and code blocks that stay dark in both.
 
