@@ -1,0 +1,57 @@
+<!--
+  Jekyll Simple Search loader
+  See: <https://github.com/christian-fei/Simple-Jekyll-Search>
+-->
+
+{% capture result_elem %}
+  <article class="mag-item is-row">
+    <a href="{url}" class="mag-link">
+      {image}
+      <div class="mag-body">
+        <p class="mag-kicker">{categories}</p>
+        <h2 class="mag-title">{title}</h2>
+        <p class="mag-deck">{snippet}</p>
+        <p class="mag-meta"><time>{date}</time>{tags}</p>
+      </div>
+    </a>
+  </article>
+{% endcapture %}
+
+{% capture not_found %}<div class="mag-empty"><i class="fas fa-search"></i><p>{{ site.data.locales[include.lang].search.no_results }}</p></div>{% endcapture %}
+
+<script>
+  {% comment %} Note: dependent library will be loaded in `js-selector.html` {% endcomment %}
+  document.addEventListener('DOMContentLoaded', () => {
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('search-input'),
+      resultsContainer: document.getElementById('search-results'),
+      json: '{{ '/assets/js/data/search.json' | relative_url }}',
+      searchResultTemplate: '{{ result_elem | strip_newlines }}',
+      noResultsText: '{{ not_found }}',
+      /* keep cover image URLs out of the search */
+      exclude: ['^(https?:/)?/.*[.](png|jpe?g|webp|avif|gif|svg)$'],
+      templateMiddleware: function (prop, value, template) {
+        if (prop === 'image') {
+          return value
+            ? `<div class="mag-cover"><img src="${value}" alt="" loading="lazy"></div>`
+            : '<div class="mag-cover is-text" aria-hidden="true"><i class="far fa-file-lines"></i></div>';
+        }
+
+        if (prop === 'categories') {
+          return value
+            .split(', ')
+            .map((name, i) => (i ? `<span>${name}</span>` : name))
+            .join('');
+        }
+
+        if (prop === 'date') {
+          return value.slice(0, 10);
+        }
+
+        if (prop === 'tags') {
+          return value && `<span class="mag-tags"><i class="fa fa-tag fa-fw"></i>${value}</span>`;
+        }
+      }
+    });
+  });
+</script>

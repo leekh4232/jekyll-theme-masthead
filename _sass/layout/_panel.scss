@@ -1,0 +1,116 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as mx;
+@use '../abstracts/placeholders';
+
+.access {
+  top: 2rem;
+  transition: top 0.2s ease-in-out;
+  margin-top: 3rem;
+
+  &:only-child {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+
+  > section {
+    @extend %panel-border;
+
+    padding-left: 1rem;
+
+    &:not(:first-child) {
+      margin-top: 4rem;
+    }
+  }
+
+  .content {
+    font-size: 0.9rem;
+  }
+}
+
+#panel-wrapper {
+  /* docked to the right edge with its own scroll */
+  @include bp.xl {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: v.$panel-width;
+    padding: 1rem 0.5rem 2rem 1rem !important;
+    overflow-y: auto;
+    border-left: 1px solid var(--main-border-color);
+    scrollbar-width: thin;
+
+    .toc-border-cover {
+      display: none;
+    }
+
+    #toc-wrapper {
+      position: relative !important;
+      padding: 0 0 1rem !important;
+      border: 0;
+
+      .panel-heading {
+        padding-left: 0 !important;
+      }
+    }
+
+    #toc {
+      max-height: 62vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .access {
+      position: static;
+      margin-top: 1rem;
+
+      > section {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      > section:not(:first-child) {
+        margin-top: 2rem;
+      }
+    }
+  }
+
+  /* the headings */
+  .panel-heading {
+    font-family: inherit;
+    line-height: inherit;
+
+    @include mx.label(inherit);
+  }
+
+  .post-tag {
+    line-height: 1.05rem;
+    font-size: 0.85rem;
+    border-radius: 0.8rem;
+    padding: 0.3rem 0.5rem;
+    margin: 0 0.35rem 0.5rem 0;
+
+    &:hover {
+      transition: all 0.3s ease-in;
+    }
+  }
+
+  > :last-child {
+    margin-bottom: 4rem;
+  }
+
+  @include bp.lt(bp.get(xl)) {
+    display: none;
+  }
+}
+
+#access-lastmod {
+  a {
+    color: inherit;
+
+    &:hover {
+      @extend %link-hover;
+    }
+
+    @extend %no-bottom-border;
+  }
+}

@@ -1,0 +1,502 @@
+@use 'sass:math';
+@use '../abstracts/variables' as v;
+@use '../abstracts/breakpoints' as bp;
+
+/* Magazine look: post lists (home, category, tag), search results and the post header.
+   Post content (.doc-view) is styled in base/_document.scss */
+
+$cover-ratio: math.div(40, 21);
+
+@mixin clamp-lines($n) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: $n;
+  -webkit-box-orient: vertical;
+}
+
+@mixin headline {
+  color: var(--heading-color);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* --- Parts --- */
+
+.mag-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--indigo-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  > * + a,
+  > span {
+    color: var(--text-muted-color);
+    font-weight: 500;
+
+    &::before {
+      content: '/';
+      margin: 0 0.4em;
+      color: var(--indigo-line);
+    }
+  }
+}
+
+.mag-title {
+  @include headline;
+
+  main & {
+    margin: 0;
+  }
+}
+
+.mag-deck {
+  color: var(--text-muted-color);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.mag-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  color: var(--text-muted-color);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.mag-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: $cover-ratio;
+  border-radius: 8px;
+  background: var(--indigo-soft);
+
+  /* the image wrapper comes from refactor-content.html */
+  .preview-img {
+    border-radius: 0;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* hairline so that white images keep an edge */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.18);
+  }
+
+  /* posts without an image get a cover made of the category name */
+  &.is-text {
+    display: flex;
+    align-items: flex-end;
+    padding: 8%;
+    background: var(--indigo-info-bg);
+    color: var(--indigo-accent);
+    container-type: inline-size;
+
+    span {
+      font-size: clamp(1rem, 11cqi, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      word-break: keep-all;
+    }
+
+    i {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+/* --- Lists --- */
+
+.mag-item {
+  min-width: 0;
+}
+
+.mag-link {
+  display: block;
+  border-bottom: 0 !important;
+  border-radius: 8px;
+
+  &:hover {
+    text-decoration: none;
+
+    .mag-title {
+      color: var(--indigo-accent);
+    }
+
+    .mag-cover img {
+      transform: scale(1.03);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo-accent);
+    outline-offset: 6px;
+  }
+}
+
+/* Rows: category, tag and search results */
+.mag-item.is-row {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--indigo-line);
+
+  .mag-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .mag-cover {
+    order: 1;
+  }
+
+  .mag-title {
+    font-size: 1.3125rem;
+    line-height: 1.35;
+
+    @include clamp-lines(2);
+  }
+
+  .mag-deck {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    @include clamp-lines(2);
+  }
+}
+
+/* Cards: home, from the second post on */
+.mag-item.is-card {
+  .mag-body {
+    padding-top: 0.9rem;
+  }
+
+  .mag-title {
+    font-size: 1.125rem;
+    line-height: 1.4;
+
+    @include clamp-lines(3);
+  }
+
+  .mag-deck {
+    margin: 0.4rem 0 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    @include clamp-lines(2);
+  }
+}
+
+/* The first post on home */
+.mag-item.is-lead {
+  .mag-body {
+    padding-top: 1.5rem;
+  }
+
+  .mag-title {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.625rem);
+    line-height: 1.22;
+  }
+
+  .mag-deck {
+    max-width: 40rem;
+    margin: 0.75rem 0 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+
+    @include clamp-lines(3);
+  }
+}
+
+.mag-list.is-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
+  margin-top: 2rem;
+
+  .is-lead {
+    grid-column: 1 / -1;
+    padding-bottom: 2.5rem;
+    border-bottom: 2px solid var(--indigo-ink);
+  }
+}
+
+.mag-pin i {
+  font-size: 0.75rem;
+}
+
+/* --- Header of category and tag pages --- */
+
+.mag-head {
+  position: relative;
+  margin-top: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--indigo-ink);
+
+  h1 {
+    @include headline;
+
+    margin: 0;
+    padding-right: 5rem;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.625rem);
+    line-height: 1.2;
+  }
+
+  .mag-count {
+    position: absolute;
+    right: 0;
+    bottom: 1rem;
+    color: var(--indigo-accent);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --- Search --- */
+
+#search-results {
+  max-width: v.$doc-width;
+  margin: 0 auto;
+}
+
+.mag-tags {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  i {
+    font-size: 0.6875rem;
+  }
+}
+
+.mag-empty {
+  padding: 5rem 1rem;
+  text-align: center;
+
+  i {
+    color: var(--indigo-accent);
+    font-size: 2rem;
+  }
+
+  p {
+    @include headline;
+
+    margin: 1.25rem 0 0;
+    font-size: 1.5rem;
+  }
+}
+
+/* --- Post header: the title on top of the cover image --- */
+
+.mag-hero {
+  /* text over the image is white in both modes */
+  --heading-color: #ffffff;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: $cover-ratio; /* grows with long titles */
+  margin: 1.5rem 0 2.5rem;
+  border-radius: 12px;
+  background: #141a2a;
+  color: #ffffff;
+
+  .mag-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+    background-size: cover;
+
+    html[data-mode='dark'] & {
+      filter: brightness(0.85);
+    }
+  }
+
+  /* dark veil behind the text only, so it stays readable on white images */
+  .mag-caption {
+    padding: 6.5rem 2.5rem 1.5rem;
+    background: linear-gradient(
+      transparent,
+      rgba(13, 17, 32, 0.62) 6.5rem,
+      rgba(13, 17, 32, 0.86)
+    );
+  }
+
+  &.no-cover {
+    aspect-ratio: auto;
+    background: linear-gradient(120deg, #3b4cca, #232c6b);
+
+    .mag-caption {
+      padding-top: 4.5rem;
+      background: none;
+    }
+  }
+
+  .mag-kicker {
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+    font-size: 0.9375rem;
+
+    a + a {
+      color: inherit;
+
+      &::before {
+        color: inherit;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  h1 {
+    @include headline;
+
+    margin: 0;
+    font-size: clamp(1.875rem, 1.25rem + 2.6vw, 3rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .mag-deck {
+    max-width: 42rem;
+    margin: 0.8rem 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .mag-meta {
+    margin-top: 1.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    color: rgba(255, 255, 255, 0.82);
+
+    em,
+    time {
+      font-style: normal;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .mag-author {
+      margin-right: auto;
+      font-weight: 700;
+      color: #ffffff;
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+}
+
+/* --- Narrow screens --- */
+
+@include bp.lt(bp.get(md)) {
+  .mag-list.is-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 1.25rem;
+
+    .is-lead {
+      padding-bottom: 1.75rem;
+    }
+  }
+
+  /* cards and rows both become text plus a small picture */
+  .mag-item.is-card,
+  .mag-item.is-row {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--indigo-line);
+
+    .mag-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 7rem;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .mag-cover {
+      order: 1;
+      aspect-ratio: 1.2;
+    }
+
+    .mag-body {
+      padding-top: 0;
+    }
+
+    .mag-kicker {
+      margin-bottom: 0.25rem;
+      font-size: 0.75rem;
+    }
+
+    .mag-title {
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    .mag-deck {
+      margin: 0.3rem 0 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .mag-tags {
+      display: none;
+    }
+  }
+
+  .mag-hero {
+    aspect-ratio: 1;
+    margin: 1rem 0 1.75rem;
+
+    .mag-caption {
+      padding: 5rem 1.25rem 1.1rem;
+    }
+
+    &.no-cover .mag-caption {
+      padding-top: 2.5rem;
+    }
+
+    .mag-meta {
+      margin-top: 1.1rem;
+
+      .mag-author {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+/* sidebar */
+
+$sidebar-width: 248px !default; /* the basic width */
+$sidebar-width-large: 248px !default; /* screen width: >= 1650px */
+
+/* other framework sizes */
+
+$topbar-height: 3rem !default;
+$search-max-width: 200px !default;
+$footer-height: 5rem !default;
+$footer-height-large: 6rem !default; /* screen width: < 850px */
+$doc-width: 860px !default; /* maximum line length of the text */
+$panel-width: 264px !default; /* right column */
+$tabs-height: 42px !default; /* open-post tabs */
+$main-content-max-width: 1188px !default; /* text 916px + TOC 240px + gutters 32px */
+$radius-sm: 6px !default;
+$radius-lg: 10px !default;
+$back2top-size: 2.75rem !default;
+
+/* syntax highlight */
+
+$code-font-size: 1rem !default;
+$code-header-height: 2.25rem !default;
+
+/* fonts */
+
+$font-family-base:
+  'Noto Sans KR',
+  'Noto Sans CJK KR',
+  'Apple SD Gothic Neo',
+  'Malgun Gothic',
+  sans-serif !default;
+$font-family-heading: $font-family-base !default;
+$font-family-side:
+  'Pretendard',
+  'Pretendard Variable',
+  'Apple SD Gothic Neo',
+  'Malgun Gothic',
+  'Noto Sans KR',
+  system-ui,
+  sans-serif !default;
+$font-family-code:
+  'D2Coding',
+  menlo,
+  consolas,
+  'Noto Sans KR',
+  monospace !default;

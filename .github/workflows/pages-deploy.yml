@@ -1,0 +1,72 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# A private repository is only built and tested. The Pages steps run once the
+# repository is public and Settings > Pages > Source is set to "GitHub Actions".
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the last modified date of posts comes from git
+
+      - name: Setup Pages
+        id: pages
+        if: ${{ !github.event.repository.private }}
+        uses: actions/configure-pages@v5
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
+
+      # The address comes from the Pages settings, so `url` and `baseurl`
+      # in _config.yml can stay empty.
+      - name: Build site
+        run: |
+          printf 'url: "%s"\nbaseurl: "%s"\n' "$ORIGIN" "$BASE_PATH" > "$RUNNER_TEMP/pages.yml"
+          bundle exec jekyll b -d "_site$BASE_PATH" -c "_config.yml,$RUNNER_TEMP/pages.yml"
+        env:
+          JEKYLL_ENV: production
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Test site
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Upload site artifact
+        if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site${{ steps.pages.outputs.base_path }}
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

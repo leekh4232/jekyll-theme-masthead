@@ -1,0 +1,29 @@
+<!-- Top-level categories. Called with include_cached, so it renders once per current/leaf pair -->
+{% assign sort_categories = site.categories | sort %}
+{% for category in sort_categories %}
+  {% assign name = category | first %}
+  {% assign posts = category | last %}
+  {% if name == posts[0].categories[0] %}
+    <li>
+      <a
+        href="{{ site.baseurl }}/categories/{{ name | slugify | url_encode }}/"
+        {% if name == include.current %}
+          class="active"
+        {% endif %}
+      >
+        <span>{{ name }}</span>
+        <small>{{ posts | size }}</small>
+      </a>
+
+      <!-- While reading a post, list its siblings like a file explorer -->
+      {% if name == include.current and include.leaf %}
+        <ul class="nav-posts">
+          {% assign siblings = site.categories[include.leaf] | sort: 'path' %}
+          {% for item in siblings %}
+            <li><a href="{{ item.url | relative_url }}" title="{{ item.title | escape }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </li>
+  {% endif %}
+{% endfor %}

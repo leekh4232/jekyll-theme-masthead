@@ -1,0 +1,68 @@
+@use '../abstracts/breakpoints' as bp;
+
+/* Magazine-style timeline: large year on the left, posts as rows */
+#archives {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+
+  .year {
+    grid-column: 1;
+    color: var(--indigo-accent);
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ul {
+    grid-column: 2;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    border-top: 2px solid var(--indigo-ink);
+
+    li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--indigo-line);
+    }
+  }
+
+  .date {
+    flex: none;
+    color: var(--text-muted-color);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    flex: 1;
+    min-width: 0;
+    margin-left: 1.25rem;
+    color: var(--heading-color);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: var(--indigo-accent) !important;
+      border-bottom-color: transparent !important;
+    }
+  }
+
+  @include bp.lt(bp.get(md)) {
+    display: block;
+
+    .year {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      margin-left: 0.5rem;
+    }
+  }
+}

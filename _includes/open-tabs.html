@@ -1,0 +1,135 @@
+{% assign _tabs_label = site.data.locales[include.lang].open_tabs.label | default: 'Open posts' %}
+{% assign _tabs_close = site.data.locales[include.lang].open_tabs.close | default: 'Close tab' %}
+<!--
+  Open-post tabs (desktop only).
+  A tab is just a link to a post opened in this browser tab, so URLs, reload, history,
+  TOC, comments and analytics keep working as on any static page.
+  Rendered before the content to avoid flicker. Use block comments only: the compress
+  layout joins the lines.
+-->
+<nav id="open-tabs" aria-label="{{ _tabs_label | escape }}" data-close="{{ _tabs_close | escape }}" {% if page.layout == 'post' %}data-title="{{ page.title | escape }}"{% endif %} hidden>
+  <ul></ul>
+</nav>
+<script>
+  (function () {
+    const KEY = 'open-tabs';
+    const nav = document.getElementById('open-tabs');
+    const list = nav.firstElementChild;
+    const here = location.pathname;
+    const wide = matchMedia('(min-width: 1200px)');
+
+    function load() {
+      try {
+        return JSON.parse(sessionStorage.getItem(KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function save(tabs) {
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify(tabs));
+      } catch (e) {
+        /* without storage only the current post is shown */
+      }
+    }
+
+    function close(url) {
+      const tabs = load();
+      const i = tabs.findIndex((t) => t.url === url);
+      const rest = tabs.filter((t) => t.url !== url);
+      closed = url === here;
+      save(rest);
+
+      if (closed) {
+        const next = rest[i] || rest[i - 1];
+        location.href = next ? next.url : '{{ '/' | relative_url }}';
+        return;
+      }
+
+      draw(rest);
+      (list.querySelector('[aria-current]') || list.querySelector('a'))?.focus();
+    }
+
+    function draw(tabs) {
+      list.replaceChildren(
+        ...tabs.map((t) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          const x = document.createElement('button');
+          a.href = t.url;
+          a.textContent = a.title = t.title;
+          if (t.url === here) {
+            a.setAttribute('aria-current', 'page');
+          }
+          x.type = 'button';
+          x.innerHTML = '<i class="fas fa-xmark" aria-hidden="true"></i>';
+          x.setAttribute('aria-label', nav.dataset.close + ': ' + t.title);
+          x.onclick = () => close(t.url);
+          li.append(a, x);
+          return li;
+        })
+      );
+      nav.hidden = !tabs.length;
+      document.documentElement.classList.toggle('has-tabs', tabs.length > 0);
+      const on = list.querySelector('[aria-current]');
+      if (on) {
+        list.scrollLeft = on.parentElement.offsetLeft - 80;
+      }
+    }
+
+    let closed = false;
+
+    function start() {
+      closed = false;
+      const tabs = load();
+      if (wide.matches && nav.dataset.title && !tabs.some((t) => t.url === here)) {
+        tabs.push({ url: here, title: nav.dataset.title, y: 0 });
+        save(tabs);
+      }
+      draw(tabs);
+      return tabs;
+    }
+
+    const mine = start().find((t) => t.url === here);
+
+    /* restore the reading position of each tab; browsers handle reload and back themselves */
+    if (mine?.y && wide.matches && !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+      document.addEventListener('DOMContentLoaded', () => scrollTo({ top: mine.y, behavior: 'instant' }));
+    }
+
+    addEventListener('pagehide', () => {
+      const tabs = load();
+      const tab = tabs.find((t) => t.url === here);
+      if (tab && !closed) {
+        tab.y = scrollY;
+        save(tabs);
+      }
+    });
+
+    addEventListener('pageshow', (e) => e.persisted && start());
+    wide.addEventListener('change', start);
+
+    /* arrows, Home and End move between tabs, Delete closes one */
+    list.addEventListener('keydown', (e) => {
+      const links = [...list.querySelectorAll('a')];
+      const i = links.indexOf(e.target.closest('li')?.firstElementChild);
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: links.length - 1 }[e.key];
+      if (to !== undefined) {
+        e.preventDefault();
+        links[(to + links.length) % links.length].focus();
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        close(links[i].getAttribute('href'));
+      }
+    });
+
+    /* mark the current post in the sidebar and scroll it into view */
+    const item = [...document.querySelectorAll('#sidebar .nav-posts a')].find((a) => a.pathname === here);
+    if (item) {
+      item.setAttribute('aria-current', 'page');
+      const box = item.closest('nav');
+      box.scrollTop = item.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3;
+    }
+  })();
+</script>

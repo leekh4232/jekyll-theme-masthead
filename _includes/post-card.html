@@ -1,0 +1,44 @@
+{%- comment -%}
+  One entry of a magazine-style list. Reads `post` from the caller.
+  include.variant: lead (the first, large one) | card (vertical) | row (horizontal)
+{%- endcomment -%}
+{% assign top_category = post.categories[0] %}
+
+<article class="mag-item is-{{ include.variant }}">
+  <a href="{{ post.url | relative_url }}" class="mag-link">
+    {% if post.image %}
+      {% assign src = post.image.path | default: post.image %}
+      {% unless src contains '//' %}
+        {% assign src = post.media_subpath | append: '/' | append: src | replace: '//', '/' %}
+      {% endunless %}
+      {% assign alt = post.image.alt | xml_escape %}
+      {% assign lqip = null %}
+      {% if post.image.lqip %}
+        {% capture lqip %}lqip="{{ post.image.lqip }}"{% endcapture %}
+      {% endif %}
+      <div class="mag-cover">
+        <img src="{{ src }}" alt="{{ alt }}" {{ lqip }}>
+      </div>
+    {% else %}
+      <div class="mag-cover is-text" aria-hidden="true"><span>{{ top_category }}</span></div>
+    {% endif %}
+
+    <div class="mag-body">
+      <p class="mag-kicker">
+        {{- top_category -}}
+        {%- if post.categories[1] %}<span>{{ post.categories[1] }}</span>{% endif -%}
+      </p>
+      <h2 class="mag-title">{{ post.title }}</h2>
+      <p class="mag-deck">{% include post-description.html %}</p>
+      <p class="mag-meta">
+        {% include datetime.html date=post.date lang=include.lang %}
+        {% if post.pin %}
+          <span class="mag-pin">
+            <i class="fas fa-thumbtack fa-fw"></i>
+            {{- site.data.locales[include.lang].post.pin_prompt -}}
+          </span>
+        {% endif %}
+      </p>
+    </div>
+  </a>
+</article>

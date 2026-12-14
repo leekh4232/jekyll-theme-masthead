@@ -1,0 +1,131 @@
+@mixin styles {
+  /* palette of the content */
+  --indigo-ink: #1c2333;
+  --indigo-sub: #5a6478;
+  --indigo-line: #d5dae4;
+  --indigo-soft: #f1f3f8;
+  --indigo-chip-line: #dfe3ec;
+  --indigo-accent: #3b4cca;
+  --indigo-note-bg: #fff8e1;
+  --indigo-note-bar: #e0a800;
+  --indigo-danger-bg: #fdecea;
+  --indigo-danger-bar: #c62828;
+  --indigo-info-bg: #e8eefc;
+  --indigo-info-bar: #2f4fb5;
+
+  /* Framework color */
+  --main-bg: #ffffff;
+  --mask-bg: #c1c3c5;
+  --main-border-color: var(--indigo-line);
+
+  /* Common color */
+  --text-color: var(--indigo-ink);
+  --text-muted-color: var(--indigo-sub);
+  --text-muted-highlight-color: inherit;
+  --heading-color: var(--indigo-ink);
+  --label-color: var(--indigo-sub);
+  --blockquote-border-color: var(--indigo-note-bar);
+  --blockquote-text-color: var(--indigo-ink);
+  --link-color: var(--indigo-accent);
+  --link-underline-color: color-mix(in srgb, var(--indigo-accent) 35%, transparent);
+  --button-bg: #ffffff;
+  --btn-border-color: var(--indigo-line);
+  --btn-backtotop-color: var(--indigo-sub);
+  --btn-backtotop-border-color: var(--indigo-line);
+  --checkbox-color: #c5c5c5;
+  --checkbox-checked-color: var(--indigo-accent);
+  --img-bg: radial-gradient(
+    circle,
+    rgb(255, 255, 255) 0%,
+    rgb(239, 239, 239) 100%
+  );
+  --shimmer-bg: linear-gradient(
+    90deg,
+    rgba(250, 250, 250, 0) 0%,
+    rgba(232, 230, 230, 1) 50%,
+    rgba(250, 250, 250, 0) 100%
+  );
+
+  /* Sidebar */
+  --site-title-color: var(--side-accent);
+  --site-subtitle-color: var(--side-ink);
+  --sidebar-bg: var(--side-bg);
+  --sidebar-border-color: var(--side-line);
+  --sidebar-muted-color: var(--side-ink);
+  --sidebar-active-color: var(--side-ink-hi);
+  --sidebar-hover-bg: var(--side-hover);
+  --sidebar-btn-bg: transparent;
+  --sidebar-btn-color: var(--side-ink);
+  --avatar-border-color: transparent;
+
+  /* Topbar */
+  --topbar-bg: rgb(255, 255, 255, 0.8);
+  --topbar-text-color: var(--indigo-ink);
+  --search-border-color: var(--indigo-line);
+  --search-icon-color: var(--indigo-sub);
+  --input-focus-border-color: var(--indigo-accent);
+
+  /* Home page */
+  --post-list-text-color: var(--indigo-sub);
+  --btn-patinator-text-color: #555555;
+  --btn-paginator-hover-color: var(--indigo-soft);
+
+  /* Posts */
+  --toc-highlight: var(--indigo-accent);
+  --toc-popup-border-color: var(--indigo-line);
+  --btn-share-color: gray;
+  --btn-share-hover-color: var(--indigo-accent);
+  --card-bg: white;
+  --card-hovor-bg: var(--indigo-soft);
+  --card-shadow: var(--indigo-line) 0 0 0 1px;
+  --footnote-target-bg: lightcyan;
+  --tb-odd-bg: transparent;
+  --tb-border-color: var(--indigo-line);
+  --dash-color: silver;
+  --kbd-wrap-color: var(--indigo-line);
+  --kbd-text-color: var(--text-color);
+  --kbd-bg-color: white;
+  --prompt-text-color: var(--indigo-ink);
+  --prompt-tip-bg: var(--indigo-info-bg);
+  --prompt-tip-icon-color: var(--indigo-info-bar);
+  --prompt-info-bg: var(--indigo-info-bg);
+  --prompt-info-icon-color: var(--indigo-info-bar);
+  --prompt-warning-bg: var(--indigo-danger-bg);
+  --prompt-warning-icon-color: var(--indigo-danger-bar);
+  --prompt-danger-bg: var(--indigo-danger-bg);
+  --prompt-danger-icon-color: var(--indigo-danger-bar);
+
+  /* Tags */
+  --tag-border: var(--indigo-line);
+  --tag-shadow: transparent;
+  --tag-hover: var(--indigo-soft);
+  --search-tag-bg: var(--indigo-soft);
+
+  /* Categories */
+  --categories-border: var(--indigo-line);
+  --categories-hover-bg: var(--btn-border-color);
+  --categories-icon-hover-color: darkslategray;
+
+  /* Archive */
+  --timeline-color: rgba(0, 0, 0, 0.075);
+  --timeline-node-bg: #c2c6cc;
+  --timeline-year-dot-color: #ffffff;
+
+  /* --- Custom code light mode colors --- */
+  --language-border-color: var(--code-border);
+  --highlight-bg-color: var(--code-bg);
+  --highlighter-rouge-color: var(--code-fg);
+  --inline-code-bg: var(--indigo-soft);
+  --code-color: var(--indigo-ink);
+  --code-header-text-color: var(--code-faint);
+  --code-header-icon-color: var(--code-faint);
+  --clipboard-checked-color: #43c743;
+
+  [class^='prompt-'] {
+    --link-underline-color: rgb(219, 216, 216);
+  }
+
+  .dark {
+    display: none;
+  }
+}

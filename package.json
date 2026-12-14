@@ -1,0 +1,54 @@
+{
+  "name": "jekyll-theme-masthead",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Masthead: a magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs, based on Chirpy 7.2.4 by Cotes Chung.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leekh4232/jekyll-theme-masthead.git"
+  },
+  "author": "Lee Kwangho",
+  "contributors": [
+    "Cotes Chung (author of Chirpy, the original theme)"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/leekh4232/jekyll-theme-masthead/issues"
+  },
+  "homepage": "https://github.com/leekh4232/jekyll-theme-masthead",
+  "scripts": {
+    "build": "concurrently npm:build:*",
+    "build:css": "node purgecss.js",
+    "build:js": "rollup -c --bundleConfigAsCjs --environment BUILD:production",
+    "watch:js": "rollup -c --bundleConfigAsCjs -w",
+    "lint:scss": "stylelint \"_sass/**/*.scss\" --ignore-pattern \"_sass/vendors/**\"",
+    "test": "npm run lint:scss"
+  },
+  "dependencies": {
+    "@popperjs/core": "2.11.8",
+    "bootstrap": "5.3.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/plugin-transform-class-properties": "^7.25.9",
+    "@babel/plugin-transform-private-methods": "^7.25.9",
+    "@babel/preset-env": "^7.26.0",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "concurrently": "^9.1.0",
+    "husky": "^9.1.7",
+    "purgecss": "^7.0.2",
+    "rollup": "^4.27.4",
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard-scss": "^13.1.0"
+  },
+  "prettier": {
+    "trailingComma": "none"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 0.2%",
+    "not dead"
+  ]
+}

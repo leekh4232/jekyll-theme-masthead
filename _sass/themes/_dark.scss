@@ -1,0 +1,156 @@
+@mixin styles {
+  color-scheme: dark;
+
+  /* palette of the content */
+  --indigo-ink: #f0f0f0;
+  --indigo-sub: #acacac;
+  --indigo-line: #2a2a2a;
+  --indigo-soft: #1c1c1c;
+  --indigo-chip-line: #2e2e2e;
+  --indigo-accent: #8c9cff;
+  --indigo-note-bg: #29230f;
+  --indigo-note-bar: #d9a514;
+  --indigo-danger-bg: #331b1c;
+  --indigo-danger-bar: #ef5350;
+  --indigo-info-bg: #18203a;
+  --indigo-info-bar: #6f8ff0;
+
+  /* Framework color */
+  --main-bg: #0a0a0a;
+  --mask-bg: rgb(68, 69, 70);
+  --main-border-color: var(--indigo-line);
+
+  /* Common color */
+  --text-color: var(--indigo-ink);
+  --text-muted-color: var(--indigo-sub);
+  --text-muted-highlight-color: var(--indigo-ink);
+  --heading-color: var(--indigo-ink);
+  --label-color: var(--indigo-sub);
+  --blockquote-border-color: var(--indigo-note-bar);
+  --blockquote-text-color: var(--indigo-ink);
+  --link-color: var(--indigo-accent);
+  --link-underline-color: color-mix(in srgb, var(--indigo-accent) 35%, transparent);
+  --button-bg: #171717;
+  --btn-border-color: var(--indigo-line);
+  --btn-backtotop-color: var(--indigo-sub);
+  --btn-backtotop-border-color: var(--indigo-line);
+  --card-header-bg: var(--indigo-soft);
+  --checkbox-color: rgb(118, 120, 121);
+  --checkbox-checked-color: var(--indigo-accent);
+  --img-bg: radial-gradient(circle, rgb(22, 22, 24) 0%, rgb(32, 32, 32) 100%);
+  --shimmer-bg: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(58, 55, 55, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+
+  /* Sidebar */
+  --site-title-color: var(--side-accent);
+  --site-subtitle-color: var(--side-ink);
+  --sidebar-bg: var(--side-bg);
+  --sidebar-border-color: var(--side-line);
+  --sidebar-muted-color: var(--side-ink);
+  --sidebar-active-color: var(--side-ink-hi);
+  --sidebar-hover-bg: var(--side-hover);
+  --sidebar-btn-bg: transparent;
+  --sidebar-btn-color: var(--side-ink);
+  --avatar-border-color: transparent;
+
+  /* Topbar */
+  --topbar-bg: rgb(10, 10, 10, 0.8);
+  --topbar-text-color: var(--indigo-ink);
+  --search-border-color: var(--indigo-line);
+  --search-icon-color: var(--indigo-sub);
+  --input-focus-border-color: var(--indigo-accent);
+
+  /* Home page */
+  --post-list-text-color: var(--indigo-sub);
+  --btn-patinator-text-color: var(--text-color);
+  --btn-paginator-hover-color: var(--indigo-soft);
+
+  /* Posts */
+  --toc-highlight: var(--indigo-accent);
+  --toc-popup-border-color: var(--indigo-line);
+  --tag-hover: var(--indigo-soft);
+  --tb-odd-bg: transparent; /* odd rows of the posts' table */
+  --tb-even-bg: transparent; /* even rows of the posts' table */
+  --tb-border-color: var(--indigo-line);
+  --footnote-target-bg: rgb(63, 81, 181);
+  --btn-share-color: #6c757d;
+  --btn-share-hover-color: var(--indigo-accent);
+  --card-bg: #171717;
+  --card-hovor-bg: var(--indigo-soft);
+  --card-shadow: var(--indigo-line) 0 0 0 1px;
+  --kbd-wrap-color: var(--indigo-line);
+  --kbd-text-color: #d3d3d3;
+  --kbd-bg-color: var(--indigo-soft);
+  --prompt-text-color: var(--indigo-ink);
+  --prompt-tip-bg: var(--indigo-info-bg);
+  --prompt-tip-icon-color: var(--indigo-info-bar);
+  --prompt-info-bg: var(--indigo-info-bg);
+  --prompt-info-icon-color: var(--indigo-info-bar);
+  --prompt-warning-bg: var(--indigo-danger-bg);
+  --prompt-warning-icon-color: var(--indigo-danger-bar);
+  --prompt-danger-bg: var(--indigo-danger-bg);
+  --prompt-danger-icon-color: var(--indigo-danger-bar);
+
+  /* Tags */
+  --tag-border: var(--indigo-line);
+  --tag-shadow: transparent;
+  --dash-color: rgb(63, 65, 68);
+  --search-tag-bg: var(--indigo-soft);
+
+  /* Categories */
+  --categories-border: var(--indigo-line);
+  --categories-hover-bg: rgb(73, 75, 76);
+  --categories-icon-hover-color: white;
+
+  /* Archive */
+  --timeline-node-bg: rgb(150, 152, 156);
+  --timeline-color: var(--indigo-line);
+  --timeline-year-dot-color: var(--timeline-color);
+
+  /* Code highlight colors */
+  --language-border-color: var(--code-border);
+  --highlight-bg-color: var(--code-bg);
+  --highlighter-rouge-color: var(--code-fg);
+  --inline-code-bg: var(--indigo-soft);
+  --code-color: var(--indigo-ink);
+  --code-header-text-color: var(--code-faint);
+  --code-header-icon-color: var(--code-faint);
+  --clipboard-checked-color: #2bcc2b;
+  --filepath-text-color: var(--indigo-ink);
+
+  .light {
+    display: none;
+  }
+
+  /* Categories */
+  .categories.card,
+  .list-group-item {
+    background-color: var(--card-bg);
+  }
+
+  .categories {
+    .card-header {
+      background-color: var(--card-header-bg);
+    }
+
+    .list-group-item {
+      border-left: none;
+      border-right: none;
+      padding-left: 2rem;
+      border-color: var(--categories-border);
+
+      &:last-child {
+        border-bottom-color: var(--card-bg);
+      }
+    }
+  }
+
+  /* stylelint-disable-next-line selector-id-pattern */
+  #disqus_thread {
+    color-scheme: none;
+  }
+}

@@ -1,0 +1,23 @@
+---
+layout: compress
+swcache: true
+---
+
+[
+  {% for post in site.posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "date": "{{ post.date }}",
+    {% include no-linenos.html content=post.content %}
+    {% assign _content = content | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines %}
+    {% assign _src = post.image.path | default: post.image %}
+    {% capture _image %}{% if _src %}{% include media-url.html src=_src subpath=post.media_subpath %}{% endif %}{% endcapture %}
+    "image": {{ _image | strip | jsonify }},
+    "snippet": {{ _content | truncate: 200 | jsonify }},
+    "content": {{ _content | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]

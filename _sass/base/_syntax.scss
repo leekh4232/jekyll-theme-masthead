@@ -1,0 +1,214 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as mx;
+@use '../abstracts/placeholders';
+
+.highlighter-rouge {
+  margin-top: 0.5rem;
+  margin-bottom: 1.2em; /* Override BS Inline-code style */
+}
+
+.highlight {
+  @extend %rounded;
+  @extend %code-snippet-bg;
+
+  overflow: auto;
+  padding: 12px 20px;
+  color: var(--highlighter-rouge-color);
+  scrollbar-width: thin;
+  scrollbar-color: var(--code-border) transparent;
+
+  @at-root figure#{&} {
+    @extend %code-snippet-bg;
+  }
+
+  code {
+    color: inherit;
+  }
+
+  pre {
+    margin-bottom: 0;
+    font-family: v.$font-family-code;
+    font-size: v.$code-font-size;
+    line-height: 1.5;
+    word-wrap: normal; /* Fixed Safari overflow-x */
+  }
+
+  /* line numbers are hidden */
+  .rouge-gutter {
+    display: none;
+  }
+
+  table td pre {
+    overflow: visible; /* Fixed iOS safari overflow-x */
+    word-break: normal; /* Fixed iOS safari linenos code break */
+  }
+} /* .highlight */
+
+code {
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+  color: var(--code-color);
+
+  &.highlighter-rouge {
+    font-family: v.$font-family-code;
+    font-size: 0.92em;
+    padding: 0 4px;
+    word-break: break-word;
+    border: 1px solid var(--indigo-chip-line);
+    border-radius: 3px;
+    background-color: var(--inline-code-bg);
+  }
+
+  &.filepath {
+    background-color: inherit;
+    color: var(--filepath-text-color);
+    font-weight: 600;
+    padding: 0;
+  }
+
+  a > &.highlighter-rouge {
+    padding-bottom: 0; /* show link's underlinke */
+    color: inherit;
+  }
+
+  a:hover > &.highlighter-rouge {
+    border-bottom: none;
+  }
+
+  blockquote & {
+    color: inherit;
+  }
+}
+
+td.rouge-code {
+  /*
+    Prevent some browser extends from
+    changing the URL string of code block.
+  */
+  a {
+    color: inherit !important;
+    border-bottom: none !important;
+    pointer-events: none;
+  }
+}
+
+div[class^='language-'] {
+  @extend %code-snippet-bg;
+
+  position: relative;
+  border: 1px solid var(--language-border-color);
+  border-radius: 6px;
+
+  .highlight {
+    border-radius: 6px;
+  }
+}
+
+.code-header {
+  @extend %no-cursor;
+
+  /* language name and copy button float over the top right corner */
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: v.$code-header-height;
+  padding-left: 0.5rem;
+  border-radius: 6px;
+  background-color: var(--highlight-bg-color);
+
+  /* the label block */
+  span {
+    line-height: v.$code-header-height;
+
+    /* label icon */
+    i {
+      display: none;
+      color: var(--code-header-icon-color);
+    }
+
+    @at-root [file] #{&} > i {
+      display: inline;
+      margin-right: 0.25rem;
+    }
+
+    /* label text */
+    &::after {
+      content: attr(data-label-text);
+      font-size: 0.75rem;
+      color: var(--code-header-text-color);
+    }
+  }
+
+  /* clipboard */
+  button {
+    @extend %cursor-pointer;
+    @extend %rounded;
+
+    border: 1px solid transparent;
+    height: v.$code-header-height;
+    width: v.$code-header-height;
+    padding: 0;
+    background-color: inherit;
+
+    i {
+      color: var(--code-header-icon-color);
+    }
+
+    &[timeout] {
+      &:hover {
+        border-color: var(--clipboard-checked-color);
+      }
+
+      i {
+        color: var(--clipboard-checked-color);
+      }
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:not([timeout]):hover {
+      background-color: rgba(128, 128, 128, 0.37);
+
+      i {
+        color: white;
+      }
+    }
+  }
+}
+
+/* --- Syntax colors: the --code-* tokens in _base.scss mapped to rouge classes --- */
+$tokens: (
+  comment: '.c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs, .gp',
+  keyword: '.k, .kd, .kn, .kp, .kr, .kv, .ow',
+  tag: '.nt, .gd, .ni, .si',
+  literal: '.kc',
+  string: '.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .sx, .s1, .ss, .sr, .gi',
+  number: '.l, .ld, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .kt, .na, .nv, .vc, .vg, .vi, .vm, .py',
+  function: '.nf, .fm, .nd, .nl, .gh, .gu',
+  builtin: '.nb, .bp, .nc, .nn, .no, .ne'
+);
+
+@each $name, $selectors in $tokens {
+  .highlight :is(#{$selectors}) {
+    color: var(--code-#{$name});
+  }
+}
+
+.highlight :is(.c, .ch, .cd, .cm, .c1, .cs, .ge) {
+  font-style: italic;
+}
+
+.highlight .gs {
+  font-weight: 700;
+}
+
+.highlight .err {
+  color: inherit;
+}
