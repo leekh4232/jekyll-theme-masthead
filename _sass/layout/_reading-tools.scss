@@ -117,3 +117,59 @@
     min-height: min(560px, (100vw - 600px) * 0.525);
   }
 }
+
+/* Laptop screens have no room to widen next to the right column, so Wide and Full fold it. The table of contents then opens from the button above the text, as on small screens */
+@include bp.between(bp.get(xl), 1749px) {
+  :is([data-width='wide'], [data-width='full']) {
+    &.has-tabs {
+      scroll-padding-top: calc(v.$tabs-height + v.$topbar-height);
+    }
+
+    &.has-tabs #toc-bar:not(.invisible) {
+      top: v.$tabs-height;
+    }
+
+    #main-wrapper.is-doc {
+      margin-right: 0;
+
+      > .container {
+        max-width: none;
+      }
+
+      /* keep the buttons where they are while clicking */
+      #topbar-wrapper {
+        max-width: none;
+        padding-right: v.$panel-width;
+      }
+
+      #open-tabs {
+        right: 0;
+      }
+
+      #panel-wrapper {
+        display: none;
+      }
+
+      #toc-bar {
+        display: flex !important;
+      }
+
+      #toc-solo-trigger {
+        display: inline-block !important;
+      }
+
+      #back-to-top {
+        right: 1.5rem;
+      }
+    }
+  }
+
+  /* halfway between Default and Full */
+  [data-width='wide'] #main-wrapper.is-doc {
+    --doc-width: min(1100px, 100vw - 468px);
+  }
+
+  [data-width='full'] .mag-hero:not(.no-cover) {
+    min-height: min(560px, (100vw - 336px) * 0.525);
+  }
+}
