@@ -8,11 +8,11 @@ permalink: /:path/nav-tree.js
 {%- assign tab = '%09' | url_decode -%}
 {%- assign posts = site.posts | sort: 'path' -%}
 (() => {
-  /* [folder, title, address, order] */
+  /* [folder, title, address, order, 1 for a slide post] */
   const POSTS = [
     {%- for post in posts -%}
       {%- assign folder = post.categories | join: tab | replace: '/', '∕' | replace: tab, '/' -%}
-      [{{ folder | jsonify }},{{ post.title | jsonify }},{{ post.url | relative_url | jsonify }},{{ post.nav_order | default: 1000000 }}]{% unless forloop.last %},{% endunless %}
+      [{{ folder | jsonify }},{{ post.title | jsonify }},{{ post.url | relative_url | jsonify }},{{ post.nav_order | default: 1000000 }}{% if post.slidev %},1{% endif %}]{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ].sort((a, b) => a[3] - b[3]);
   const KEY = {{ site.baseurl | append: ':nav-tree' | jsonify }};
@@ -43,7 +43,7 @@ permalink: /:path/nav-tree.js
   }
 
   function addPosts(list, path) {
-    for (const [folder, title, url] of POSTS) {
+    for (const [folder, title, url, , slides] of POSTS) {
       if (folder !== path) {
         continue;
       }
@@ -51,7 +51,7 @@ permalink: /:path/nav-tree.js
       const a = document.createElement('a');
       a.href = url;
       a.textContent = a.title = title;
-      a.className = 'nav-file';
+      a.className = slides ? 'nav-file nav-slides' : 'nav-file';
       if (a.pathname === here) {
         a.setAttribute('aria-current', 'page');
       }
@@ -93,9 +93,21 @@ permalink: /:path/nav-tree.js
     show(li, true);
   }
 
+  /* Only one top-level folder stays open: close the others, keeping the one that holds li */
+  function closeOthers(li) {
+    const top = li.dataset.path.split('/')[0];
+    folders
+      .filter(({ dataset: { path } }) => !path.includes('/') && path !== top)
+      .forEach((other) => show(other, false));
+  }
+
   function toggle(li, on) {
     if (on) {
+      const before = li.getBoundingClientRect().top;
+      closeOthers(li);
       openOne(li);
+      /* keep the clicked folder in place when folders above it close */
+      box.scrollTop += li.getBoundingClientRect().top - before;
     } else {
       show(li, false);
     }
@@ -140,11 +152,15 @@ permalink: /:path/nav-tree.js
   if (post) {
     folders.filter((li) => `${post[0]}/`.startsWith(`${li.dataset.path}/`)).forEach((li) => show(li, true));
     current = root.querySelector('[aria-current]');
+    if (current.closest('li[data-path]')) {
+      closeOthers(current.closest('li[data-path]'));
+    }
   } else {
     const li = folders.find((item) => item.querySelector('a').pathname === here);
     if (li) {
       current = li.querySelector('a');
       current.setAttribute('aria-current', 'page');
+      closeOthers(li);
       openOne(li);
       for (let up = li.parentElement.closest('li[data-path]'); up; up = up.parentElement.closest('li[data-path]')) {
         show(up, true);

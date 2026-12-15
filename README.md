@@ -16,7 +16,7 @@ A magazine-style Jekyll theme with a file-explorer sidebar and open-post tabs.
 
 - **Front page**: one large lead story, then cards. Category, tag and search results use the same magazine look.
 - **Post header**: the cover image fills the header and the title sits on it. Posts without an image get a plain cover.
-- **Sidebar**: categories and posts form a folder tree of any depth. Opening a folder shows one level at a time, and open folders stay open from page to page.
+- **Sidebar**: categories and posts form a folder tree of any depth, with icons for open and closed folders, posts and slide posts. Opening a folder shows one level at a time. Only one top-level folder stays open: opening another closes the rest, and the sidebar keeps the opened folder in place. Open folders stay open from page to page.
 - **Resizable side columns**: on wide screens, drag the edge of either side column to resize it from 200 to 480px, double-click the edge to reset it, or close the column with its button. The state is remembered.
 - **Reading tools**: buttons in the top bar switch the content between Default (centered, up to 1280px) and Full width, and change the text size of posts and pages and light or dark mode. The choice is remembered.
 - **Tabs**: on wide screens, up to five opened posts stay as tabs and remember the reading position.
@@ -80,6 +80,8 @@ Folders are sorted by name, so start the names with numbers of the same length (
 
 Two folders with the same name in different places share one category page, because the address contains only the name (`/categories/layout/`).
 
+Add `slidev: true` to the front matter of a post that is a slide deck, and the sidebar shows it with a slide icon instead of the post icon. The theme only changes the icon; it does not build the slides.
+
 ## Deploy to GitHub Pages
 
 1. In your repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
@@ -110,7 +112,7 @@ npm run build
 
 - **첫 화면**: 맨 위 글 하나를 크게 싣고 나머지는 카드로 보여 줍니다. 카테고리, 태그, 검색 결과도 같은 모양입니다.
 - **글 머리**: 대표 이미지를 배경으로 깔고 그 위에 제목을 올립니다. 이미지가 없는 글에는 단색 표지가 나옵니다.
-- **사이드바**: 카테고리와 글을 깊이 제한이 없는 폴더 트리로 보여 줍니다. 폴더를 열면 한 단계만 펼쳐지고, 펼친 폴더는 페이지를 옮겨도 그대로입니다.
+- **사이드바**: 카테고리와 글을 깊이 제한이 없는 폴더 트리로 보여 주고, 열린 폴더·닫힌 폴더·글·슬라이드 글에 아이콘을 붙입니다. 폴더를 열면 한 단계만 펼쳐집니다. 맨 위 단계 폴더는 하나만 열려 있어서 다른 폴더를 열면 나머지는 닫히고, 연 폴더는 사이드바에서 제자리에 남습니다. 펼친 폴더는 페이지를 옮겨도 그대로입니다.
 - **사이드바 넓이**: 넓은 화면에서 양쪽 사이드바의 경계를 끌어 200~480px 사이로 조절하고, 두 번 누르면 원래 넓이로 돌아갑니다. 단추로 각각 닫을 수도 있으며, 바꾼 상태는 다음에도 유지됩니다.
 - **읽기 조절**: 위쪽 줄의 단추로 본문 넓이를 기본(최대 1280px, 가운데)과 가득 중에서 고르고, 글과 페이지의 글자 크기와 라이트·다크를 바꿉니다. 고른 값은 다음에도 유지됩니다.
 - **탭**: 넓은 화면에서는 열어 본 글이 다섯 개까지 탭으로 남고, 읽던 자리를 기억합니다.
@@ -173,6 +175,8 @@ Ruby 3.1 이상(3.x)과 [Bundler](https://bundler.io), Git이 필요합니다. N
 폴더는 이름순으로 놓입니다. 순서를 정하려면 이름 앞에 `01`, `02`, `10`처럼 자릿수를 맞춘 번호를 붙입니다. 글은 파일 경로순이며, 글 머리말에 `nav_order: 1`을 적으면 순서를 직접 정할 수 있습니다.
 
 이름이 같은 폴더는 위치가 달라도 카테고리 화면 하나를 함께 씁니다. 주소에 이름만 들어가기 때문입니다(`/categories/layout/`).
+
+슬라이드로 만든 글은 머리말에 `slidev: true`를 적으면 사이드바에 글 아이콘 대신 슬라이드 아이콘이 붙습니다. 테마는 아이콘만 바꾸고 슬라이드를 만들어 주지는 않습니다.
 
 ### GitHub Pages에 배포하기
 
